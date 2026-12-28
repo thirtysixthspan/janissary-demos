@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.338
+This is Janissary, an agentic working environment that supports your work with agents.
+
+00:00:05.338 --> 00:00:12.725
+Today we will add a daily special to the website of JT's, a taco truck in Austin, going from an idea to a pull request.
+
+00:00:13.727 --> 00:00:15.352
+We start with a new branch.
+
+00:00:19.486 --> 00:00:22.180
+Then a second shell runs the development server.
+
+00:00:34.233 --> 00:00:36.555
+The site opens in a tab of its own.
+
+00:00:37.555 --> 00:00:39.180
+There's a menu of tacos,
+
+00:00:41.180 --> 00:00:42.620
+drinks and desserts,
+
+00:00:44.620 --> 00:00:47.221
+then directions to the truck, and reviews.
+
+00:00:48.221 --> 00:00:50.357
+What's missing is a daily special.
+
+00:00:51.361 --> 00:00:55.581
+Work starts in the backlog, which is a Markdown file in the project.
+
+00:00:55.581 --> 00:00:58.188
+The file navigator opens it in the editor.
+
+00:00:58.389 --> 00:01:02.429
+We'll ask for a daily special, and describe it the way we'd tell a teammate.
+
+00:01:07.429 --> 00:01:10.633
+It's a lucha libre taco, with a picture of the taco,
+
+00:01:15.634 --> 00:01:18.560
+and an excited wrestler who praises it in Spanish.
+
+00:01:24.559 --> 00:01:26.927
+That's all the detail the agent will get.
+
+00:01:28.276 --> 00:01:33.245
+The navigator commits the new item and pushes our branch, so an agent can pick it up.
+
+00:01:33.609 --> 00:01:38.630
+Now we launch Codex in its own workspace, with GPT 6.2 Sol at high effort.
+
+00:01:38.630 --> 00:01:46.705
+It runs the work an issue task, and we've told it to open a pull request against our branch, but leave the merge to us.
+
+00:01:46.705 --> 00:01:52.793
+Codex plans the change, makes the pictures, writes the code and tests, and updates the spec.
+
+00:01:52.793 --> 00:01:54.182
+This part is sped up.
+
+00:02:23.728 --> 00:02:25.900
+The pull request opens in a tab too.
+
+00:02:25.900 --> 00:02:30.183
+The description says what changed and why, so we know what to look for.
+
+00:02:36.137 --> 00:02:39.202
+Under files changed, we can read the work itself.
+
+00:02:41.202 --> 00:02:44.221
+The backlog item is removed, now that it's done.
+
+00:02:47.221 --> 00:02:51.679
+Then come the plan, the pictures, and the code, with its styles and tests.
+
+00:02:56.228 --> 00:02:58.426
+Before we decide, let's see it running.
+
+00:02:58.426 --> 00:03:02.822
+We check out the pull request, and the development server picks up the change.
+
+00:03:04.531 --> 00:03:07.235
+And here's today's special, above the menu.
+
+00:03:07.235 --> 00:03:11.636
+One item in the backlog became a pull request, and it's ours to merge.
