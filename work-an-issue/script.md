@@ -2,7 +2,7 @@
 
 ## Setup
 
-This demo runs on the public `thirtysixthspan/janissary-tacos` repository, at commit `0bb6be8`, the last one before the daily special. It pushes a `todays-special` branch and leaves one pull request open against that branch, unmerged. It never changes `master` on GitHub. If `todays-special` already exists there, or a pull request is open, stop before starting the app and say so. Don't delete or close anything.
+This demo runs on the public `thirtysixthspan/janissary-tacos` repository, at commit `0bb6be8`, the last one before the daily special. It pushes a `todays-special` branch and opens one pull request against that branch, unmerged. The Cleanup section removes both after the recording. It never changes `master` on GitHub. If `todays-special` already exists there, or a pull request is open, stop before starting the app and say so. Don't delete or close anything then, because it isn't from this take.
 
 Seed the scratch working directory in this order, before the app starts:
 
@@ -103,3 +103,15 @@ Open the localhost tab. Scroll to the new special above the menu and stop with t
 > And here's today's special, above the menu. One item in the backlog became a pull request, and it's ours to merge.
 
 [hold 3s]
+
+## Cleanup
+
+Setup made sure `todays-special` didn't exist and no pull request was open, so this take created whatever now matches below. Work on `thirtysixthspan/janissary-tacos` only.
+
+1. Find the open pull request whose base is `todays-special`, and note its head branch. Close it without merging.
+2. Delete that head branch, which Codex pushed.
+3. Delete `todays-special`.
+
+Never delete or change `master` or `menu-checkout-cart`. If the pull request was merged, or anyone else has commented on it or pushed to it, leave it and both branches alone and report them. After a failed take there may be no pull request. Then delete only `todays-special`, and report any other branch that is new since the take began.
+
+Afterwards, check that no pull request is open and that both branches are gone.
