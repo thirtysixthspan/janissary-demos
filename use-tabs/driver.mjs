@@ -11,7 +11,7 @@ export default async ({ page, say, hold }) => {
   const command = async (text, { delay = 35 } = {}) => {
     const input = visible('.command textarea');
     await input.click();
-    if (text.length > 80) await input.fill(text); else await input.pressSequentially(text, { delay });
+    if (text.length > 60) await input.fill(text); else await input.pressSequentially(text, { delay });
     await wait(400);
     await input.press('Enter');
   };
@@ -61,32 +61,33 @@ export default async ({ page, say, hold }) => {
     await page.getByText('localhost:', { exact: false }).locator('visible=true').first().waitFor({ timeout: 20_000 });
     await wait(600);
 
-    await say(3);
     await tab('janus');
     await command('harness opencode --model opencode-go/deepseek-v4.1-flash --no-browser');
     await active('opencode');
+    await say(3);
     const screen = (text) => page.locator('.harness-body .xterm-rows', { hasText: text }).locator('visible=true').first();
     await screen('Ask anything').waitFor({ timeout: 30_000 });
-    await wait(1200);
+    await wait(600);
     await page.locator('.harness-body .xterm-screen').locator('visible=true').first().click();
-    await page.keyboard.type(QUESTION, { delay: 25 });
+    await page.keyboard.type(QUESTION, { delay: 15 });
     await screen('nothing.').waitFor();
     await wait(400);
     await page.keyboard.press('Enter');
     await label('opencode').locator('.dot.busy').waitFor({ timeout: 20_000 });
     await wait(500);
 
-    await say(4);
+    // Each tab opens as its own phrase begins.
     await tab('janus');
-    await command('open public/suplex.webp');
+    await command('open public/suplex.webp', { delay: 20 });
     await active('suplex');
-    await wait(1000);
+    await say(4);
+    await wait(900);
     await tab('janus');
-    await command('edit src/tacos.ts');
+    await command('edit src/tacos.ts', { delay: 20 });
     await active('tacos.ts');
     await wait(1000);
     await tab('janus');
-    await command('open http://localhost:5173');
+    await command('open http://localhost:5173', { delay: 20 });
     await active('localhost');
     await wait(1200);
 
@@ -102,21 +103,24 @@ export default async ({ page, say, hold }) => {
     log('flag to click', (Date.now() - flagged) / 1000);
     await screen('Carnitas').waitFor();
     // The flag clears only after three seconds on the tab.
-    await wait(3500);
-    await tab('bilal');
+    await wait(1500);
     await say(7);
+    await wait(2200);
+    await tab('bilal');
     await hold(0.3);
     await tab('janus');
     await say(8);
     await command('shell notes --no-workspace');
     await active('notes');
+    await wait(1200);
     await tab('opencode');
     await say(9);
+    await wait(2500);
     await label('opencode').locator('span:not(.dot):not(.tab-badge)').first().dblclick();
     const rename = page.locator('.tab-rename-input');
     await rename.waitFor();
     await rename.fill('');
-    await rename.pressSequentially('menu helper', { delay: 70 });
+    await rename.pressSequentially('menu helper', { delay: 110 });
     await rename.press('Enter');
     await label('menu').waitFor();
     await hold(1);
@@ -149,16 +153,19 @@ export default async ({ page, say, hold }) => {
 
     await tab('janus');
     await say(14);
+    await wait(1450);
     await page.keyboard.press('Control+g');
     await page.locator('.tab-nav-picker').waitFor();
     await page.keyboard.type('opencode', { delay: 160 });
     await page.locator('.tab-nav-picker .picker-row.selected', { hasText: 'menu helper' }).waitFor();
-    await wait(1500);
+    // Keep the match on screen while the voice explains the old name.
+    await wait(3200);
     await page.keyboard.press('Enter');
     await active('menu');
     await hold(1);
 
     await say(15);
+    await wait(600);
     await page.keyboard.press('Shift+ArrowLeft');
     await wait(1100);
     await page.keyboard.press('Shift+ArrowRight');
@@ -176,8 +183,9 @@ export default async ({ page, say, hold }) => {
 
     await tab('janus');
     await say(18);
+    await wait(1500);
     await visible('[title="Open file navigator here"]').click();
-    await wait(1200);
+    await wait(2300);
     await page.keyboard.press('Shift+ArrowRight');
     await wait(1100);
     await page.keyboard.press('Shift+ArrowRight');
@@ -185,7 +193,7 @@ export default async ({ page, say, hold }) => {
 
     await tab('bilal');
     await say(19);
-    await wait(2600);
+    await wait(1400);
     await label('bilal').locator('.tab-close').click();
     await hold(1);
     await say(20);
@@ -195,4 +203,4 @@ export default async ({ page, say, hold }) => {
     await closer;
   }
 };
-// Recorded from script.md sha256:62b1cfd2d514186650426bb310ef70604f120fb2febd892cd971252c664bcea9
+// Recorded from script.md sha256:34a717d2e9efdbe42fdc9de7bc4b83d0a695c3d926c351aae03000f999370468
