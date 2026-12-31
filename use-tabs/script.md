@@ -27,11 +27,11 @@ In the janus tab, run `shell --no-workspace`. In the new tab, which is named bil
 
 > A tab can be a shell, with its own terminal and history. This one is running a website.
 
-Return to the janus tab and run `harness opencode --model opencode-go/deepseek-v4.1-flash --no-browser`. When OpenCode shows its `Ask anything` prompt, type `Which tacos are on the menu? Answer with a short list and change nothing.` and press Enter. Don't put the question in the launch command: OpenCode isn't ready for it that early, and the question is lost. As soon as OpenCode has started on it, return to the janus tab.
+Return to the janus tab and run `harness opencode --model opencode-go/deepseek-v4.1-flash --no-browser`. Start the passage when the opencode tab opens. When OpenCode shows its `Ask anything` prompt, type `Which tacos are on the menu? Answer with a short list and change nothing.` and press Enter. Don't put the question in the launch command: OpenCode isn't ready for it that early, and the question is lost. As soon as OpenCode has started on it, return to the janus tab.
 
 > A tab can also be a coding agent, like OpenCode.
 
-Run `open public/suplex.webp`. After a second, return to the janus tab and run `edit src/tacos.ts`. After another second, return to the janus tab and run `open http://localhost:5173`. Wait until the page shows, and stay on it.
+Run `open public/suplex.webp`, and start the passage when the picture opens. Return to the janus tab and run `edit src/tacos.ts`, then return to it again and run `open http://localhost:5173`, so each tab opens as its phrase is spoken. Wait until the page shows, and stay on it.
 
 > It can be a picture, [hold 1s] a file in the editor, [hold 1s] or a live web page.
 
@@ -45,7 +45,7 @@ Wait until the opencode tab shows its flag. Fail the take if OpenCode reports a 
 
 [hold 1s]
 
-Click the opencode tab within twenty seconds of the flag appearing, and stay on its answer for three and a half seconds, because the flag clears only after three. Then go to the bilal tab.
+Click the opencode tab within twenty seconds of the flag appearing, and stay on its answer for three and a half seconds, because the flag clears only after three. Start the passage while the answer is showing, and be on the bilal tab before its name is spoken.
 
 > Every tab has a name. If you don't choose one, Janissary picks it for you, like bilal.
 
@@ -53,7 +53,7 @@ Go to the janus tab and run `shell notes --no-workspace`.
 
 > Or you can name a tab as you open it.
 
-Click the opencode tab. Double-click its label, type `menu helper`, and press Enter.
+Click the opencode tab. As the voice says to double-click, double-click its label, type `menu helper`, and press Enter.
 
 > An agent starts out named after its tool. Double-click the name to change it to something clearer.
 
@@ -79,7 +79,7 @@ Go to the janus tab and run `tab group notes site`. Then drag the notes tab to t
 
 [hold 1s]
 
-Go to the janus tab. Press Ctrl+G, type `opencode` slowly, and pause with `menu helper` listed as the match. Then press Enter.
+Go to the janus tab. Press Ctrl+G as the voice says it, type `opencode` slowly, and keep `menu helper` listed as the match until the voice has explained the old name. Then press Enter.
 
 > With a lot of tabs open, press Control G and type a name to jump to it. A renamed tab still answers to its old name.
 
@@ -101,7 +101,7 @@ Click **Split** in the same header again, so the panes join back into one strip.
 
 > Click Split again to bring them back together.
 
-Go to the janus tab and click **Open file navigator here** in its header. Then press Shift and the right arrow twice, about a second apart, so the center changes while the navigator stays.
+Go to the janus tab and click **Open file navigator here** in its header as the voice names it. Then press Shift and the right arrow twice, about a second apart, so the center changes while the navigator stays.
 
 > Some tabs can sit at the side, like the file navigator. It stays in view as you move between the others.
 
