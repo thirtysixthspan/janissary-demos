@@ -11,8 +11,9 @@ Seed the scratch working directory in this order, before the app starts:
 3. Audit the lockfile, then run `npm install --ignore-scripts`.
 4. Write `{ "sandboxWorkspaces": false, "syncPaths": [] }` to `.janissary/config.json`. The recording already runs inside a sandbox, and an empty `syncPaths` keeps files opened here from syncing to GitHub.
 5. Write `["bilal"]` to `.janissary/agent-names.json`, so the unnamed shell is called `bilal` in every take, as the narration says.
+6. Write `export default { server: { watch: { ignored: ['**/.janissary/**'] } } }` to `vite.config.js`. Without it, the site's server notices the copy of the project made for OpenCode, clears its screen and prints a reload line in the bilal tab.
 
-Start the app with `CODEX_HOME` set to the user's own Codex directory, so Codex is signed in without copying a login. Port 5173 must be free.
+OpenCode signs in through `OPENCODE_API_KEY`, which Janissary sets in workspaced tabs. Start the app with that variable in its environment, and never print it. If it isn't set, stop before starting the app and say so. Port 5173 must be free.
 
 The demo starts with only the janus tab open. The notifications tab isn't part of it. If that tab appears, close it straight away with its close button.
 
@@ -26,9 +27,9 @@ In the janus tab, run `shell --no-workspace`. In the new tab, which is named bil
 
 > A tab can be a shell, with its own terminal and history. This one is running a website.
 
-Return to the janus tab and run `harness codex --model gpt-6.2-sol --effort low --no-browser with Which tacos are on the menu? Answer with a short list and change nothing.` Wait until Codex has started on the question, then return to the janus tab.
+Return to the janus tab and run `harness opencode --model opencode-go/deepseek-v4.1-flash --no-browser`. When OpenCode shows its `Ask anything` prompt, type `Which tacos are on the menu? Answer with a short list and change nothing.` and press Enter. Don't put the question in the launch command: OpenCode isn't ready for it that early, and the question is lost. As soon as OpenCode has started on it, return to the janus tab.
 
-> A tab can also be a coding agent, like Codex.
+> A tab can also be a coding agent, like OpenCode.
 
 Run `open public/suplex.webp`. After a second, return to the janus tab and run `edit src/tacos.ts`. After another second, return to the janus tab and run `open http://localhost:5173`. Wait until the page shows, and stay on it.
 
@@ -38,13 +39,13 @@ Rest the pointer near the dot of the bilal tab without covering it.
 
 > The strip shows what every tab is doing. A blinking dot means a tab is busy, and it keeps working while you do something else.
 
-Wait until the codex tab shows its flag. Fail the take if Codex reports a usage limit or the flag hasn't appeared after two minutes.
+Wait until the opencode tab shows its flag. Fail the take if OpenCode reports a usage limit or an error, or if the flag hasn't appeared after two minutes. When the tab is opened, it must show a list of tacos that includes Carnitas.
 
 > And a flag means it has something new for you.
 
 [hold 1s]
 
-Click the codex tab within twenty seconds of the flag appearing, and show its answer for a moment. Then go to the bilal tab.
+Click the opencode tab within twenty seconds of the flag appearing, and stay on its answer for three and a half seconds, because the flag clears only after three. Then go to the bilal tab.
 
 > Every tab has a name. If you don't choose one, Janissary picks it for you, like bilal.
 
@@ -52,7 +53,7 @@ Go to the janus tab and run `shell notes --no-workspace`.
 
 > Or you can name a tab as you open it.
 
-Click the codex tab. Double-click its label, type `menu helper`, and press Enter.
+Click the opencode tab. Double-click its label, type `menu helper`, and press Enter.
 
 > An agent starts out named after its tool. Double-click the name to change it to something clearer.
 
@@ -78,7 +79,7 @@ Go to the janus tab and run `tab group notes site`. Then drag the notes tab to t
 
 [hold 1s]
 
-Go to the janus tab. Press Ctrl+G, type `codex` slowly, and pause with `menu helper` listed as the match. Then press Enter.
+Go to the janus tab. Press Ctrl+G, type `opencode` slowly, and pause with `menu helper` listed as the match. Then press Enter.
 
 > With a lot of tabs open, press Control G and type a name to jump to it. A renamed tab still answers to its old name.
 
