@@ -1,0 +1,119 @@
+# Tabs
+
+## Setup
+
+This demo is the video for the Tabs page of the documentation. It is one continuous tour, and its parts follow the order of the subsections on that page. The taco truck site is only there to give the tabs something to show. Nothing is edited, committed or pushed, so there is no cleanup.
+
+Seed the scratch working directory in this order, before the app starts:
+
+1. Clone `https://github.com/thirtysixthspan/janissary-tacos.git` into the scratch working directory, so that directory is the clone and `origin` is the GitHub repository.
+2. Run `git checkout --detach cec627d`.
+3. Audit the lockfile, then run `npm install --ignore-scripts`.
+4. Write `{ "sandboxWorkspaces": false, "syncPaths": [] }` to `.janissary/config.json`. The recording already runs inside a sandbox, and an empty `syncPaths` keeps files opened here from syncing to GitHub.
+5. Write `["bilal"]` to `.janissary/agent-names.json`, so the unnamed shell is called `bilal` in every take, as the narration says.
+
+Start the app with `CODEX_HOME` set to the user's own Codex directory, so Codex is signed in without copying a login. Port 5173 must be free.
+
+The demo starts with only the janus tab open. The notifications tab isn't part of it. If that tab appears, close it straight away with its close button.
+
+## Demo
+
+Show the janus tab and do nothing until this passage has finished.
+
+> Everything in Janissary lives in a tab. You start with this one, called janus, and type commands in the bar at the bottom to open more.
+
+In the janus tab, run `shell --no-workspace`. In the new tab, which is named bilal, run `npm run dev` and wait for the local address.
+
+> A tab can be a shell, with its own terminal and history. This one is running a website.
+
+Return to the janus tab and run `harness codex --model gpt-6.2-sol --effort low --no-browser with Which tacos are on the menu? Answer with a short list and change nothing.` Wait until Codex has started on the question, then return to the janus tab.
+
+> A tab can also be a coding agent, like Codex.
+
+Run `open public/suplex.webp`. After a second, return to the janus tab and run `edit src/tacos.ts`. After another second, return to the janus tab and run `open http://localhost:5173`. Wait until the page shows, and stay on it.
+
+> It can be a picture, [hold 1s] a file in the editor, [hold 1s] or a live web page.
+
+Rest the pointer near the dot of the bilal tab without covering it.
+
+> The strip shows what every tab is doing. A blinking dot means a tab is busy, and it keeps working while you do something else.
+
+Wait until the codex tab shows its flag. Fail the take if Codex reports a usage limit or the flag hasn't appeared after two minutes.
+
+> And a flag means it has something new for you.
+
+[hold 1s]
+
+Click the codex tab within twenty seconds of the flag appearing, and show its answer for a moment. Then go to the bilal tab.
+
+> Every tab has a name. If you don't choose one, Janissary picks it for you, like bilal.
+
+Go to the janus tab and run `shell notes --no-workspace`.
+
+> Or you can name a tab as you open it.
+
+Click the codex tab. Double-click its label, type `menu helper`, and press Enter.
+
+> An agent starts out named after its tool. Double-click the name to change it to something clearer.
+
+[hold 1s]
+
+Go to the janus tab and rest the pointer just below the colored band along the top of the strip, without covering it.
+
+> The band of color along the top shows a tab's group. A new tab joins the group of the tab that opened it, so these are all together.
+
+In the janus tab, run `shell styles in group site --no-workspace`.
+
+> You can start a new group as you open a tab. This one is called site, and it gets its own color.
+
+In the styles tab, run `open public/luchador.webp`.
+
+> A picture opened from here joins the site group too.
+
+[hold 1s]
+
+Go to the janus tab and run `tab group notes site`. Then drag the notes tab to the front of the site group, slowly enough to see the other tabs move aside.
+
+> You can move a tab into a group at any time, and drag tabs to reorder them inside it.
+
+[hold 1s]
+
+Go to the janus tab. Press Ctrl+G, type `codex` slowly, and pause with `menu helper` listed as the match. Then press Enter.
+
+> With a lot of tabs open, press Control G and type a name to jump to it. A renamed tab still answers to its old name.
+
+[hold 1s]
+
+Press Shift and the left arrow, wait about a second, then press Shift and the right arrow to come back to the menu helper tab.
+
+> Or hold Shift and press an arrow key to step through them in order.
+
+[hold 1s]
+
+Click the localhost tab, then the menu helper tab. Click **Split** at the right of the menu helper tab's header. It moves to the right pane, and the web page stays on the left.
+
+> Split the window to see two tabs side by side.
+
+[hold 2s]
+
+Click **Split** in the same header again, so the panes join back into one strip.
+
+> Click Split again to bring them back together.
+
+Go to the janus tab and click **Open file navigator here** in its header. Then press Shift and the right arrow twice, about a second apart, so the center changes while the navigator stays.
+
+> Some tabs can sit at the side, like the file navigator. It stays in view as you move between the others.
+
+[hold 1s]
+
+Click the bilal tab, so the running server is in view.
+
+> When you're done with a tab, close it. Whatever it was running stops too, like the website's server here.
+
+Close the bilal tab with the × on its label, as the passage says what stops.
+
+[hold 1s]
+
+> The rest of your tabs stay just as you arranged them.
+
+[hold 2s]
