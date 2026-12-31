@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.644
+Janissary has its own text editor, so you can work on your files right here.
+
+00:00:04.644 --> 00:00:09.706
+The open command shows a file the way it's meant to be read, like this list of specials.
+
+00:00:14.128 --> 00:00:17.311
+The edit command opens a file so you can change it.
+
+00:00:17.311 --> 00:00:20.119
+Code is colored, to make it easier to follow.
+
+00:00:24.123 --> 00:00:27.234
+Add a colon and a line number to go straight to that line.
+
+00:00:30.398 --> 00:00:36.120
+You can also open files from the file navigator, which lists everything in your project.
+
+00:00:36.120 --> 00:00:37.550
+Just double-click one.
+
+00:00:40.213 --> 00:00:41.295
+Or go the other way.
+
+00:00:41.295 --> 00:00:46.111
+Click the folder button in the editor, and the navigator shows you where that file lives.
+
+00:00:50.073 --> 00:00:54.168
+Select some lines and press Command slash to turn them into a comment.
+
+00:00:54.168 --> 00:00:56.157
+Press it again to bring them back.
+
+00:00:56.658 --> 00:01:03.020
+With the lines still selected, press Command and the right bracket to indent them, or the left bracket to move them back.
+
+00:01:04.022 --> 00:01:08.543
+To change a word that appears more than once, click it and press Command D.
+
+00:01:08.543 --> 00:01:10.411
+Each press adds the next match.
+
+00:01:10.411 --> 00:01:13.124
+Then type once, and they all change together.
+
+00:01:14.648 --> 00:01:17.912
+To find a line, press Command F and type a few letters.
+
+00:01:17.912 --> 00:01:21.057
+Move through the matches, and the file follows along.
+
+00:01:23.399 --> 00:01:26.588
+The save button lights up when there's something to save.
+
+00:01:26.588 --> 00:01:28.322
+Press Command S, and it's done.
+
+00:01:32.060 --> 00:01:36.433
+To start a new file, give the edit command a name that doesn't exist yet.
+
+00:01:36.433 --> 00:01:40.326
+Type whatever you need, and the file is created when you save it.
+
+00:01:42.941 --> 00:01:47.759
+To list some files in it, select them in the navigator and drag them into the editor.
+
+00:01:47.759 --> 00:01:50.650
+Their names go in at your cursor, one on each line.
+
+00:01:58.536 --> 00:02:01.625
+The editor keeps up with your other tools, too.
+
+00:02:01.625 --> 00:02:07.081
+Here, a script adds a taco to the menu, and it shows up in the open file by itself.
+
+00:02:15.257 --> 00:02:17.609
+You can also ask AI to make an edit.
+
+00:02:17.609 --> 00:02:22.966
+On an empty line, type a greater than sign, the word assistant, and what you want.
+
+00:02:27.587 --> 00:02:33.388
+The suggestion appears right in the file, with the old text crossed out and the new text below it.
+
+00:02:33.388 --> 00:02:35.342
+Click the thumbs up to accept it.
+
+00:02:36.343 --> 00:02:39.352
+Double-click the name on a tab to change it.
+
+00:02:39.352 --> 00:02:42.566
+That renames the file itself, not just the tab.
+
+00:02:45.551 --> 00:02:50.156
+If you close a file before saving it, Janissary asks what you want to do.
+
+00:02:50.156 --> 00:02:52.238
+Choose Save, and nothing is lost.
+
+00:02:54.065 --> 00:02:58.152
+So open a file, make your change, and get back to what you were doing.
