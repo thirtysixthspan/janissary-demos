@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.203
+Everything in Janissary lives in a tab.
+
+00:00:02.203 --> 00:00:07.570
+You start with this one, called janus, and type commands in the bar at the bottom to open more.
+
+00:00:07.570 --> 00:00:10.926
+A tab can be a shell, with its own terminal and history.
+
+00:00:10.926 --> 00:00:12.725
+This one is running a website.
+
+00:00:18.869 --> 00:00:22.027
+A tab can also be a coding agent, like OpenCode.
+
+00:00:29.243 --> 00:00:30.590
+It can be a picture,
+
+00:00:31.590 --> 00:00:33.123
+a file in the editor,
+
+00:00:34.122 --> 00:00:35.562
+or a live web page.
+
+00:00:39.390 --> 00:00:41.768
+The strip shows what every tab is doing.
+
+00:00:41.768 --> 00:00:46.820
+A blinking dot means a tab is busy, and it keeps working while you do something else.
+
+00:00:46.820 --> 00:00:49.328
+And a flag means it has something new for you.
+
+00:00:52.860 --> 00:00:54.099
+Every tab has a name.
+
+00:00:54.099 --> 00:00:57.876
+If you don't choose one, Janissary picks it for you, like bilal.
+
+00:00:59.170 --> 00:01:01.492
+Or you can name a tab as you open it.
+
+00:01:04.363 --> 00:01:06.640
+An agent starts out named after its tool.
+
+00:01:06.640 --> 00:01:09.750
+Double-click the name to change it to something clearer.
+
+00:01:12.216 --> 00:01:15.092
+The band of color along the top shows a tab's group.
+
+00:01:15.092 --> 00:01:19.461
+A new tab joins the group of the tab that opened it, so these are all together.
+
+00:01:19.762 --> 00:01:22.515
+You can start a new group as you open a tab.
+
+00:01:22.515 --> 00:01:25.706
+This one is called site, and it gets its own color.
+
+00:01:26.008 --> 00:01:29.212
+A picture opened from here joins the site group too.
+
+00:01:31.223 --> 00:01:36.146
+You can move a tab into a group at any time, and drag tabs to reorder them inside it.
+
+00:01:40.394 --> 00:01:44.810
+With a lot of tabs open, press Control G and type a name to jump to it.
+
+00:01:44.810 --> 00:01:47.546
+A renamed tab still answers to its old name.
+
+00:01:49.003 --> 00:01:52.625
+Or hold Shift and press an arrow key to step through them in order.
+
+00:01:55.659 --> 00:01:58.817
+Split the window to see two tabs side by side.
+
+00:02:00.817 --> 00:02:03.464
+Click Split again to bring them back together.
+
+00:02:04.968 --> 00:02:08.341
+Some tabs can sit at the side, like the file navigator.
+
+00:02:08.341 --> 00:02:11.284
+It stays in view as you move between the others.
+
+00:02:13.431 --> 00:02:15.620
+When you're done with a tab, close it.
+
+00:02:15.620 --> 00:02:19.422
+Whatever it was running stops too, like the website's server here.
+
+00:02:20.425 --> 00:02:23.536
+The rest of your tabs stay just as you arranged them.
