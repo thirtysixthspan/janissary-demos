@@ -70,19 +70,19 @@ Before serving, copy `hello.html` from the scratch project root into this worksp
 
 > The copy is also sandboxed, which means the operating system fences the agent in. Inside the fence it can build, test, and commit as usual. Outside it, it cannot write to the rest of your home directory, read your SSH keys, or reach your cloud credentials. The plus button on its tab opens a shell in the same clone. Add `--no-workspace` when you want it in your real checkout instead.
 
-Time-lapse the wait while OpenCode finishes its menu task, about 20 seconds of video. Back on the `opencode` tab, type this question during the line before, and press Enter as this line starts: `Open http://127.0.0.1:4317/hello.html in your browser and tell me the heading, and nothing else.`
+Time-lapse the wait while OpenCode finishes its menu task, about 20 seconds of video. Switch back to the `janus` tab, and type `open http://127.0.0.1:4317/hello.html` into the command bar during the line before, and press Enter as this line starts. Leave the web tab in front.
 
-> An agent in a workspace cannot start a browser itself, so Janissary gives it one. Watch the globe flag in the tab as the agent connects to it.
+> You can open the page it serves right here. Type `open` and its address, and the page appears in a tab of its own.
 
 [hold 3s]
 
-Wait for the agent to answer with the heading. Switch to the `janus` shell tab while the agents are still on screen, then type nothing for the next line. The strip shows all three agent tabs.
+Wait for the page's heading to show. Switch to the `janus` shell tab while the agents are still on screen, then type nothing for the next line. The strip shows all three agent tabs.
 
 > You do not need to watch the agents work. Their dots blink in the tab strip while they run, and a flag appears when one finishes and has something for you.
 
 [hold 2s]
 
-Open the notifications tab from the command bar, and show the auto-approve notification from the browser scene if one is there. Close the notifications tab as this line ends.
+Type `notifications right` in the command bar to dock the notifications feed in the right sidebar, and show an auto-approve notification from the earlier scenes if one is there. Close the notifications tab as this line ends.
 
 > Permission prompts are approved automatically, one at a time, and each approval is recorded in your notifications. Add `--no-auto-approve` if you would rather answer them yourself.
 
