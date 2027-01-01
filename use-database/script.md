@@ -9,7 +9,8 @@ Seed the scratch working directory in this order, before the app starts:
 1. Clone `https://github.com/thirtysixthspan/janissary-tacos.git` into the scratch working directory, so that directory is the clone.
 2. Run `git checkout --detach cec627d`, then `git remote remove origin`, so nothing can be pushed.
 3. Write `{ "sandboxWorkspaces": false, "syncPaths": [] }` to `.janissary/config.json`.
-4. Remove any `shop` database or exports left by an earlier take: `.janissary/db/sqlite/shop.sqlite` and anything in `.janissary/db/exports/`. `sqlite3` must be on the PATH of the app, for the agent to use. The site itself never runs, so there are no packages to install and no port to free.
+4. Write `.janissary/known-models.json`: copy the app's own `known-models.json` at the project root and add `{ "id": "opencode-go/muse-ember-1.1" }` to its `opencode` list, keeping everything else as copied. A project catalog replaces the bundled one, so it must carry the whole list plus this model, or the harness command in the Demo is refused as an unknown model.
+5. Remove any `shop` database or exports left by an earlier take: `.janissary/db/sqlite/shop.sqlite` and anything in `.janissary/db/exports/`. `sqlite3` must be on the PATH of the app, for the agent to use. The site itself never runs, so there are no packages to install and no port to free.
 
 OpenCode signs in through `OPENCODE_API_KEY`. Start the app with that variable in its environment, and never print it. If it isn't set, stop before starting the app and say so.
 
