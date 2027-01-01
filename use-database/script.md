@@ -146,7 +146,7 @@ Click in the console at the bottom of the shop tab, the line with the `SQL >` pr
 
 > Each taco sits beside its ingredients, their cost, and its price.
 
-Clear the console line if anything is in it. Use the first ingredient named in the top row of the result. Type `UPDATE ingredients SET cost = cost + 0.10 WHERE name = '<that ingredient>'`, putting that name where the last part says, while this passage is spoken. Press Return as this passage starts. A notification attributed to the shop tab reports `1 row changed.`, and the grid goes back to showing the `tacos` table.
+Clear the console line if anything is in it. Use the first ingredient named in the top row of the result. Type `UPDATE ingredients SET cost = cost + 0.10 WHERE name = '<that ingredient>'`, putting that name where the last part says, while this passage is spoken. Press Return as this passage starts. A notification attributed to the shop tab reports the outcome, and the grid goes back to showing the `tacos` table.
 
 > Raise one ingredient's cost by ten cents, in the same console.
 
