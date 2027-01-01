@@ -4,6 +4,8 @@ Seed the scratch project at `./temp/demo-app/` by cloning `https://github.com/th
 
 OpenCode, Claude Code, and Codex must all be signed in and have usage left. Port `4317` must be free for the browser scene. No browser port in the range `32512` to `32767` may already be in use.
 
+The recording already runs inside a sandbox, and a nested sandbox profile cannot be applied, so write `{ "sandboxWorkspaces": false }` to `.janissary/config.json` in the scratch project before the app starts. Start the app with `CODEX_HOME` set to the user's own Codex directory so Codex is signed in, and with `OPENCODE_API_KEY` in its environment so OpenCode is signed in. Never print either value.
+
 For the remote scene, `thecandykingdom` must be a reachable SSH host that accepts key sign-in with no password or passphrase prompt, has `janus` on its `PATH`, and holds a clone of `https://github.com/thirtysixthspan/janissary-tacos.git` with its `origin` remote.
 
 ## Demo
