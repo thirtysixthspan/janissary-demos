@@ -6,11 +6,13 @@ OpenCode, Claude Code, and Codex must all be signed in and have usage left. Port
 
 The recording already runs inside a sandbox, and a nested sandbox profile cannot be applied, so write `{ "sandboxWorkspaces": false }` to `.janissary/config.json` in the scratch project before the app starts. Start the app with `CODEX_HOME` set to the user's own Codex directory so Codex is signed in, and with `OPENCODE_API_KEY` in its environment so OpenCode is signed in. Never print either value.
 
+Write `.janissary/known-models.json` in the scratch project: copy the app's own `known-models.json` at the project root, add `{ "id": "opencode-go/muse-ember-1.1" }` to its `opencode` list and `{ "id": "claude-sonnet-5-6" }` to its `claude` list, keeping everything else as copied. A project catalog replaces the bundled one, so it must carry the whole list plus these models, or the harness commands in the Demo are refused as unknown models.
+
 For the remote scene, `thecandykingdom` must be a reachable SSH host that accepts key sign-in with no password or passphrase prompt, has `janus` on its `PATH`, and holds a clone of `https://github.com/thirtysixthspan/janissary-tacos.git` with its `origin` remote.
 
 ## Demo
 
-Start on the `janus` shell tab. Type `harness opencode --model opencode-go/deepseek-v4.1-flash` into the command bar during the line before, and press Enter as this line starts.
+Start on the `janus` shell tab. Type `harness opencode --model opencode-go/muse-ember-1.1` into the command bar during the line before, and press Enter as this line starts.
 
 > This is Janissary. Type `harness` and the name of a tool, and a coding agent opens in a tab of its own. Give OpenCode a job on the taco site: add a cochinita pibil taco to the menu.
 
@@ -22,7 +24,7 @@ Wait for the agent to finish starting, then type this task into the agent's tab 
 
 [hold 2s]
 
-Leave the first agent working. Switch back to the `janus` tab. During this line, type `harness claude` into the command bar, and press Enter as the next line starts.
+Leave the first agent working. Switch back to the `janus` tab. During this line, type `harness claude --model claude-sonnet-5-6` into the command bar, and press Enter as the next line starts.
 
 > While it works, open Claude Code in a second tab, and give it a different job: add a customer review to the site.
 
