@@ -1,84 +1,88 @@
 ## Setup
 
-Seed the scratch project at `./temp/demo-app/` by cloning `https://github.com/thirtysixthspan/janissary-tacos.git` there. Copy the seed file `data/hello.html` into the clone's root and commit it there. Leave the clone's `origin` pointing at that GitHub URL: workspace clones and the remote host's project root both settle from `origin`, and the remote host can clone that URL. The driver copies `hello.html` from the scratch root into OpenCode's workspace clone before the browser scene, so the page the agent opens is in the clone it serves.
+Voice: Vector - Technical Explainer
 
-OpenCode, Claude Code, and Codex must all be signed in and have usage left. Port `4317` must be free for the browser scene. No browser port in the range `32512` to `32767` may already be in use.
+The chosen voice is Vector - Technical Explainer (ElevenLabs id `E8f8Zp0iARTamRzjNG4H`).
 
-The recording already runs inside a sandbox, and a nested sandbox profile cannot be applied, so write `{ "sandboxWorkspaces": false }` to `.janissary/config.json` in the scratch project before the app starts. Start the app with `CODEX_HOME` set to the user's own Codex directory so Codex is signed in, with `OPENCODE_API_KEY` in its environment so OpenCode is signed in, and with `CLAUDE_CODE_OAUTH_TOKEN` from the main checkout's `.janissary/claude-token` in its environment so Claude Code is signed in even though the app runs under a scratch `HOME`. Never print any of these values.
+Seed the scratch project at `./temp/demo-app/` by cloning `https://github.com/thirtysixthspan/janissary-tacos.git` there. Leave the clone's `origin` pointing at that GitHub URL: workspace clones and the remote host's project root both settle from `origin`, and the remote host can clone that URL.
+
+OpenCode, Claude Code, and Codex must all be signed in and have usage left. Port `5173` must be free for the site's dev server. No browser port in the range `32512` to `32767` may already be in use.
+
+The recording already runs inside a sandbox, and a nested sandbox profile cannot be applied, so write `{ "sandboxWorkspaces": false }` to `.janissary/config.json` in the scratch project before the app starts. Copy the main checkout's `.janissary/claude-token` into the scratch project's `.janissary/` so Claude's token forwards to the remote host. Start the app with `CODEX_HOME` set to the user's own Codex directory so Codex is signed in, with `OPENCODE_API_KEY` in its environment so OpenCode is signed in, and with `CLAUDE_CODE_OAUTH_TOKEN` from the main checkout's `.janissary/claude-token` in its environment so Claude Code is signed in even though the app runs under a scratch `HOME`. Never print any of these values.
 
 Write `.janissary/known-models.json` in the scratch project: copy the app's own `known-models.json` at the project root, add `{ "id": "opencode-go/muse-ember-1.1" }` to its `opencode` list and `{ "id": "claude-sonnet-5-6" }` to its `claude` list, keeping everything else as copied. A project catalog replaces the bundled one, so it must carry the whole list plus these models, or the harness commands in the Demo are refused as unknown models.
 
-For the remote scene, `thecandykingdom` must be a reachable SSH host that accepts key sign-in with no password or passphrase prompt, has `janus` on its `PATH`, and holds a clone of `https://github.com/thirtysixthspan/janissary-tacos.git` with its `origin` remote. No clone at the host's home root is needed first: the launch offers to clone the GitHub URL into `~/janissary-tacos` there, and the driver answers `y`.
+For the remote scene, `thecandykingdom` must be a reachable SSH host that accepts key sign-in with no password or passphrase prompt, has `janus` and `claude` on its `PATH` in an interactive shell, and holds a clone of `https://github.com/thirtysixthspan/janissary-tacos.git` with its `origin` remote. No clone at the host's home root is needed first: the launch offers to clone the GitHub URL into `~/janissary-tacos` there, and the driver answers `y`.
 
 ## Demo
 
-Start on the `janus` shell tab. Type `harness opencode --model opencode-go/muse-ember-1.1` into the command bar during the line before, and press Enter as this line starts.
+Start on the `janus` shell tab with the file navigator already open on the project, showing the taco site's files. Type `harness opencode --model opencode-go/muse-ember-1.1` into the command bar during the line before, and press Enter as this line starts.
 
-> This is Janissary. Type `harness` and the name of a tool, and a coding agent opens in a tab of its own. Give OpenCode a job on the taco site: add a cochinita pibil taco to the menu.
-
-[hold 2s]
-
-Wait for the agent to finish starting, then type this task into the agent's tab during the hold, and press Enter as the next line starts: `Add a Cochinita Pibil taco to src/tacos.ts: $4.50, id cochinita-pibil, image /tacos/cochinita-pibil.webp, alt text describing achiote pork with pickled onion and cilantro. Copy an existing taco photo to that path as a placeholder, and update src/tacos.test.ts to match.`
-
-> The agent takes over the whole tab, with no command bar of its own. Everything you type goes to it, just as it would in a terminal. Name a tab with `as`, or hand an agent its first task with `with`.
+> This is Janissary, and this is a small taco site, open in the file navigator. We want several harnesses working on it at the same time, each in a tab of its own. Type `harness` and a tool's name to open one: give OpenCode the first job, adding a barbacoa taco to the menu.
 
 [hold 2s]
 
-Leave the first agent working. Switch back to the `janus` tab. During this line, type `harness claude --model claude-sonnet-5-6` into the command bar, and press Enter as the next line starts.
+Wait for OpenCode to finish starting. Hover the workspace flag in its metadata row so its tooltip shows. Click the **➕** button on the tab to open a shell in the same workspace, and leave that shell tab in front for a moment.
 
-> While it works, open Claude Code in a second tab, and give it a different job: add a customer review to the site.
-
-[hold 2s]
-
-Wait for Claude Code to finish starting, pressing Enter through any first-run screens until its prompt is ready, then type this task into its tab during the hold, and press Enter as the next line starts: `Add a five-star review from Priya to src/reviews.ts: "Booked a flight back to Austin for the el suplex alone." Update any test that counts the sample reviews to match.`
-
-> Each agent works in its own tab, in its own interface, on its own copy of the project.
+> OpenCode is not working in your checkout. By default it starts in a workspace: a fresh, throwaway copy of your project, cloned just for that harness. The plus button opens a shell in that same copy, so the shell tab shares the harness's workspace. What the harness edits there is what the shell can serve. Uncommitted work in the copy is deleted with it, so commit it back to the project to keep it.
 
 [hold 2s]
 
-Leave the second agent working. Switch back to the `janus` tab. During this line, type `harness codex` into the command bar, and press Enter as the next line starts.
+In the sibling shell tab, run `npm install` and then `npm run dev`, and leave the dev server running. Switch back to the `janus` tab. During this line, type `open http://localhost:5173` into the command bar, and press Enter as the next line starts. Leave the web tab in front.
 
-> And a third tab for Codex, with a third job: raise the cart's quantity limit.
+> You can open the page it serves right here. Type `open` and its address, and the site appears in a tab of its own. That is the menu as it stands, before OpenCode touches it.
+
+[hold 3s]
+
+Wait for the site's menu to show in the web tab. Switch to the `opencode` tab, then type this task during the hold, and press Enter as the next line starts: `Add a Barbacoa taco to src/tacos.ts: $5.25, id barbacoa, image /tacos/barbacoa.webp, alt text describing slow-braised beef with onion, cilantro and salsa verde. Copy an existing taco photo to that path as a placeholder, and update src/tacos.test.ts to match.`
+
+> The harness takes over the whole tab, with no command bar of its own. Everything you type goes to it, just as it would in a terminal.
+
+[hold 2s]
+
+Leave the first harness working. Switch back to the `janus` tab. During this line, type `harness claude on thecandykingdom` into the command bar, and press Enter as the next line starts.
+
+> A harness can run on another machine. Add `on` and a host name, and a new tab opens the SSH session right there — here, Claude Code on another Mac.
+
+[hold 2s]
+
+Wait for the harness to appear in the remote tab, with the host chip at the left of its metadata row. If the tab asks to clone this project, answer `y`. Press Enter through any first-run screens until its prompt is ready, then type this task into its tab during the hold, and press Enter as the next line starts: `Add a five-star review from Priya to src/reviews.ts: "Booked a flight back to Austin for the el suplex alone." Update any test that counts the sample reviews to match.` Leave it working there.
+
+> Sign in by typing into that tab, and the harness runs in a workspace on that host, with your tokens forwarded to it. It carries on while you work somewhere else.
+
+Switch back to the `janus` tab, leaving the harnesses working. During this line, type `harness` on its own into the command bar, and press Enter as the next line starts.
+
+> And a tab here for Codex, with a third job: raise the cart's quantity limit. You do not have to type the command out: type `harness` on its own, and a dialog lets you pick the harness, the model, and the effort level.
+
+The New harness dialog is open, with the other harness tabs visible in the strip behind it. Select **Codex** in the Harness dropdown, leave the Model field blank so it uses its default model, and click **Create** as the next line starts.
+
+> Now three harnesses are improving the same site at once, two here and one on another machine, each in its own workspace clone, each in its own interface. They keep working while you move between them, and each tab is exactly as you left it.
 
 [hold 2s]
 
 Wait for Codex to finish starting, then type this task into its tab during the hold, and press Enter as the next line starts: `Raise maxQuantity in src/cart.ts from 10 to 12. Update src/cart.test.ts where it assumes the old limit.`
 
-> Now three agents are improving the same site at once, in three tabs, each in its own workspace clone. They keep working while you move between them, and each tab is exactly as you left it.
-
-[hold 3s]
-
-Switch back to the `janus` tab, leaving all three agents working. During this line, type `harness` on its own into the command bar, and press Enter as the next line starts.
-
-> You do not have to type the command out. Type `harness` on its own, and a dialog lets you pick the harness, the model, and the effort level.
-
-The New harness dialog is open, with all three harness tabs visible in the strip behind it. Point at the **Workspace**, **Auto-approve**, **E2E browser**, **MCP server**, **Memory**, and **Auto-resume** toggles. Leave the model field blank so the agent uses its default model.
-
-> The toggles cover the workspace, auto-approving permission prompts, the browser, and resuming after a usage limit. Leave the model blank to use the agent's own default.
-
-Click **Cancel** as the next line starts.
-
 > The same choices are command line flags too, such as `--model` and `--effort`, translated for whichever harness you picked.
 
-Switch to the `opencode` tab. Hover the workspace flag in its metadata row so its tooltip shows. Click the **➕** button on the tab to open a shell in the same workspace, and leave that shell tab in front for a moment.
+Switch to the `opencode` tab.
 
-> OpenCode is not working in your checkout. By default it starts in a workspace: a fresh, throwaway copy of your project, cloned just for that agent. What it tries stays in the copy, and the copy is deleted when its last tab closes.
+> The copy is also sandboxed, which means the operating system fences the harness in. Inside the fence it can build, test, and commit as usual. Outside it, it cannot write to the rest of your home directory, read your SSH keys, or reach your cloud credentials. Add `--no-workspace` when you want it in your real checkout instead.
+
+Time-lapse the wait while OpenCode finishes its menu task, about 20 seconds of video. Switch to the web tab (`localhost`) as the next line starts, and leave it in front during the line.
+
+> When OpenCode finishes, switch back to the web tab: the menu now includes a barbacoa taco, at five twenty-five. The shell tab kept serving the same workspace the harness edited, so the page updates right here.
 
 [hold 2s]
 
-Before serving, copy `hello.html` from the scratch project root into this workspace clone's root. In the sibling shell tab, run `python3 -m http.server 4317` and leave the command running. Switch to the `opencode` tab during this line.
+Switch to the `janus` tab while the harnesses are still on screen, then type nothing for the next line. The strip shows all the harness tabs.
 
-> The copy is also sandboxed, which means the operating system fences the agent in. Inside the fence it can build, test, and commit as usual. Outside it, it cannot write to the rest of your home directory, read your SSH keys, or reach your cloud credentials. The plus button on its tab opens a shell in the same clone. Add `--no-workspace` when you want it in your real checkout instead.
+> You do not need to watch the harnesses work. Their dots blink in the tab strip while they run, and a flag appears when one finishes and has something for you.
 
-Time-lapse the wait while OpenCode finishes its menu task, about 20 seconds of video. Switch back to the `janus` tab, and type `open http://127.0.0.1:4317/hello.html` into the command bar during the line before, and press Enter as this line starts. Leave the web tab in front.
+[hold 2s]
 
-> You can open the page it serves right here. Type `open` and its address, and the page appears in a tab of its own.
+Wait for all three harnesses to finish: their dots settle and flags appear in the strip. Switch to the `opencode` tab and leave its completed work in front for a moment. Switch to the `claude` tab and leave its completed work in front for a moment. Switch to the `codex` tab and leave its completed work in front for a moment. Switch back to the `janus` tab.
 
-[hold 3s]
-
-Wait for the page's heading to show. Switch to the `janus` shell tab while the agents are still on screen, then type nothing for the next line. The strip shows all three agent tabs.
-
-> You do not need to watch the agents work. Their dots blink in the tab strip while they run, and a flag appears when one finishes and has something for you.
+> Come back to each tab in turn: OpenCode's new taco, Claude's review on the other machine, Codex's raised cart limit — each finished in its own workspace, and none of your checkout touched.
 
 [hold 2s]
 
@@ -86,28 +90,18 @@ Type `notifications right` in the command bar to dock the notifications feed in 
 
 > Permission prompts are approved automatically, one at a time, and each approval is recorded in your notifications. Add `--no-auto-approve` if you would rather answer them yourself.
 
-Switch to the `janus` tab. During this line, type `harness opencode as build on thecandykingdom` into the command bar, and press Enter as the next line starts. The `as build` label avoids the local agent tabs' names.
+On the `janus` tab, type `close claude` as the next line starts, then close the `codex` and `opencode` tabs the same way, one at a time. Some may already have finished their tasks.
 
-> The same agent can run on another machine. Add `on` and a host name, and a new tab opens the SSH session right there.
-
-[hold 2s]
-
-Wait for the harness to appear in the remote tab, with the host chip at the left of its metadata row.
-
-> Sign in by typing into that tab, and the agent runs in a workspace on that host, with your tokens forwarded to it. It carries on while you work somewhere else.
-
-On the `janus` tab, type `close build` as the next line starts, then close the `claude`, `codex`, and `opencode` tabs the same way, one at a time. Some may already have finished their tasks.
-
-> When you are done, close the tabs. Everything each agent started stops with it.
+> When you are done, close the tabs. Everything each harness started stops with it.
 
 [hold 2s]
 
-Type `play opencode` in the command bar during the hold, and press Enter as the next line starts. Let the recording play for a few seconds.
+Type `play opencode` in the command bar during the hold, and press Enter as the next line starts. Let the recording play for at least ten seconds.
 
-> The tabs are gone, but the sessions were recorded. You can play one back whenever you want to see what an agent did.
+> The tabs are gone, but the sessions were recorded. You can play one back whenever you want to see what a harness did.
 
 [hold 3s]
 
 ## Cleanup
 
-Terminate the remote session on `thecandykingdom` if a failed take left it parked, so its workspace is removed from that host. Everything else, including the web server and the workspace clones, lives only inside the scratch project.
+Terminate the remote session on `thecandykingdom` if a failed take left it parked, so its workspace is removed from that host. Everything else, including the dev server and the workspace clones, lives only inside the scratch project.
