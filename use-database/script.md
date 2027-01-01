@@ -62,13 +62,13 @@ Go to the janus tab. While this passage is spoken, type `db sqlite query shop SE
 
 Click **Open file navigator here** in the janus tab's header as this passage is spoken, so the navigator docks on the left. Double-click the `.janissary` folder, then `db`, then `sqlite`, while this passage is spoken. Rest the pointer on `shop.sqlite` as this passage starts.
 
-> In the navigator, it's shop.sqlite, kept under .janissary, then db, then sqlite.
+> In the navigator, it's shop.sequel-lite, kept under .janissary, then db, then sqlite.
 
 [hold 1s]
 
 Close the file navigator with its ×, and be on the janus tab. While this passage is spoken, type `sql database shop` in its command bar and don't press Enter. Press Enter as this passage starts. The shop tab opens on one of its tables.
 
-> To look through it yourself, open it in the Sequel browser.
+> To look through it yourself, open it with the sequel command.
 
 > It works on the same shop database, now shown as a grid.
 
