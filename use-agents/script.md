@@ -4,7 +4,7 @@ Seed the scratch project at `./temp/demo-app/` by cloning `https://github.com/th
 
 OpenCode, Claude Code, and Codex must all be signed in and have usage left. Port `4317` must be free for the browser scene. No browser port in the range `32512` to `32767` may already be in use.
 
-The recording already runs inside a sandbox, and a nested sandbox profile cannot be applied, so write `{ "sandboxWorkspaces": false }` to `.janissary/config.json` in the scratch project before the app starts. Start the app with `CODEX_HOME` set to the user's own Codex directory so Codex is signed in, and with `OPENCODE_API_KEY` in its environment so OpenCode is signed in. Never print either value.
+The recording already runs inside a sandbox, and a nested sandbox profile cannot be applied, so write `{ "sandboxWorkspaces": false }` to `.janissary/config.json` in the scratch project before the app starts. Start the app with `CODEX_HOME` set to the user's own Codex directory so Codex is signed in, with `OPENCODE_API_KEY` in its environment so OpenCode is signed in, and with `CLAUDE_CODE_OAUTH_TOKEN` from the main checkout's `.janissary/claude-token` in its environment so Claude Code is signed in even though the app runs under a scratch `HOME`. Never print any of these values.
 
 Write `.janissary/known-models.json` in the scratch project: copy the app's own `known-models.json` at the project root, add `{ "id": "opencode-go/muse-ember-1.1" }` to its `opencode` list and `{ "id": "claude-sonnet-5-6" }` to its `claude` list, keeping everything else as copied. A project catalog replaces the bundled one, so it must carry the whole list plus these models, or the harness commands in the Demo are refused as unknown models.
 
