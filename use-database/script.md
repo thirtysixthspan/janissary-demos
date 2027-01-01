@@ -42,7 +42,7 @@ In the janus tab, type `harness opencode --no-workspace --no-browser --model ope
 
 [hold 2s]
 
-When OpenCode is ready, type this prompt, starting as this passage is spoken: `Could you set up the shop database I just made? Invent a few ingredients and what a portion of each costs, and a few tacos using them. Keep three simple tables called ingredients, tacos, and taco_ingredients, with name, cost, and price where they belong. Price each taco from its ingredients' costs plus two dollars, rounded up to the nearest quarter. Make most of them ten dollars or more, by giving those tacos a pricier ingredient or two, and keep just two under ten dollars.` Don't press Enter yet.
+When OpenCode is ready, type this prompt, starting as this passage is spoken: `Could you set up the shop database I just made? Its file is .janissary/db/sqlite/shop.sqlite. Invent a few ingredients and what a portion of each costs, and a few tacos using them. Keep three simple tables called ingredients, tacos, and taco_ingredients, with name, cost, and price where they belong. Price each taco from its ingredients' costs plus two dollars, rounded up to the nearest quarter. Make most of them ten dollars or more, by giving those tacos a pricier ingredient or two, and keep just two under ten dollars.` Don't press Enter yet.
 
 > Tell it to invent the data. Tacos and ingredients, priced from their costs.
 
