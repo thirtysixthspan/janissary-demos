@@ -1,6 +1,6 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
-const TASK_CODEX_BARBACOA = 'Add a Barbacoa taco to src/tacos.ts: $5.25, id barbacoa, image /tacos/barbacoa.jpg, alt text describing slow-braised beef with onion, cilantro and salsa verde. Generate a photo of a barbacoa taco and save it at that image path — do not copy an existing photo — and update src/tacos.test.ts to match.';
+const TASK_CODEX_BARBACOA = 'Generate a photo of a barbacoa taco and save it at /tacos/barbacoa.jpg first — do not copy an existing photo. Then add a Barbacoa taco to src/tacos.ts: $5.25, id barbacoa, image /tacos/barbacoa.jpg, alt text describing slow-braised beef with onion, cilantro and salsa verde, and update src/tacos.test.ts to match.';
 const TASK_CLAUDE = 'Add a five-star review from Priya to src/reviews.ts: "Booked a flight back to Austin for the el suplex alone." Update any test that counts the sample reviews to match.';
 const TASK_OPENCODE_CART = 'Raise maxQuantity in src/cart.ts from 10 to 12. Update src/cart.test.ts where it assumes the old limit.';
 const log = (...parts) => console.error(new Date().toTimeString().slice(0, 8), ...parts);
@@ -164,9 +164,15 @@ export default async ({ page, say: speak, hold, timelapse }) => {
     await key('Enter');
     {
       const start = Date.now();
+      const menuPath = 'temp/demo-app/work/.janissary/workspace/codex/src/tacos.ts';
       for (;;) {
         const text = await harnessText();
         if (/localhost:5173|Local:\s+http:\/\/localhost:5173/.test(text)) break;
+        // Log if Codex's edit lands early, so a take that shows the new taco in the
+        // before frame is diagnosable from the recording log.
+        if (existsSync(menuPath) && /barbacoa/i.test(readFileSync(menuPath, 'utf8'))) {
+          log('warning: barbacoa already in workspace tacos.ts while dev server starts');
+        }
         if (Date.now() - start > 240_000) throw new Error('dev server never showed localhost:5173 in the sibling shell');
         await wait(1000);
       }
@@ -242,7 +248,11 @@ export default async ({ page, say: speak, hold, timelapse }) => {
     });
     log('timelapse done');
     await page.frames().find((one) => /:5173/.test(one.url()))
-      ?.evaluate(() => document.querySelector('section[aria-label="Tacos"]')?.scrollIntoView()).catch(() => {});
+      ?.evaluate(() => {
+        const heading = [...document.querySelectorAll('h2, h3, h4')]
+          .find((el) => el.textContent.trim() === 'Barbacoa');
+        (heading ?? document.querySelector('section[aria-label="Tacos"]'))?.scrollIntoView({ block: 'center' });
+      }).catch(() => {});
     await wait(900);
     await hold(2);
 
@@ -268,6 +278,14 @@ export default async ({ page, say: speak, hold, timelapse }) => {
     }
     await say(13);
     await tab('codex');
+    const codexBody = page.locator('.tab-body:visible .harness-body').first();
+    const codexBox = await codexBody.boundingBox().catch(() => null);
+    if (codexBox) {
+      await page.mouse.move(codexBox.x + codexBox.width / 2, codexBox.y + codexBox.height / 2);
+      await page.mouse.wheel(0, 6000);
+      await wait(400);
+      await page.mouse.wheel(0, 6000);
+    }
     await wait(2500);
     await tab('claude');
     await wait(2500);
@@ -311,4 +329,4 @@ export default async ({ page, say: speak, hold, timelapse }) => {
     await closer;
   }
 };
-// Recorded from script.md sha256:b0193cdce16596a4a57814dd876c11c303dcde9be1745c8b86ca8f98c958193d
+// Recorded from script.md sha256:be25876a68a99a28523ba1809984063ad3e48646102cb54cb8a7c6e32d014328

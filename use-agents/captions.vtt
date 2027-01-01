@@ -1,112 +1,112 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.691
+00:00:00.000 --> 00:00:04.457
 This is Janissary, and this is a small taco site, open in the file navigator.
 
-00:00:04.691 --> 00:00:09.747
+00:00:04.457 --> 00:00:09.261
 We want several harnesses working on it at the same time, each in a tab of its own.
 
-00:00:09.747 --> 00:00:16.327
-Type harness and a tool's name to open one: give OpenCode the first job, adding a barbacoa taco to the menu.
+00:00:09.261 --> 00:00:16.901
+Type harness and a tool's name to open one: give Codex the first job, adding a barbacoa taco to the menu — and generating its photo.
 
-00:00:16.327 --> 00:00:18.650
-OpenCode is not working in your checkout.
-
-00:00:18.650 --> 00:00:24.715
-By default it starts in a workspace: a fresh, throwaway copy of your project, cloned just for that harness.
-
-00:00:24.715 --> 00:00:30.212
-The plus button opens a shell in that same copy, so the shell tab shares the harness's workspace.
-
-00:00:30.212 --> 00:00:33.443
-What the harness edits there is what the shell can serve.
-
-00:00:33.443 --> 00:00:38.714
-Uncommitted work in the copy is deleted with it, so commit it back to the project to keep it.
-
-00:00:38.713 --> 00:00:41.100
-You can open the page it serves right here.
-
-00:00:41.100 --> 00:00:44.873
-Type open and its address, and the site appears in a tab of its own.
-
-00:00:44.873 --> 00:00:48.091
-That is the menu as it stands, before OpenCode touches it.
-
-00:00:58.191 --> 00:01:01.851
+00:00:16.901 --> 00:00:20.561
 The harness takes over the whole tab, with no command bar of its own.
 
-00:01:01.851 --> 00:01:05.192
+00:00:20.561 --> 00:00:23.902
 Everything you type goes to it, just as it would in a terminal.
 
-00:01:11.408 --> 00:01:13.730
+00:00:27.664 --> 00:00:29.814
+Codex is not working in your checkout.
+
+00:00:29.814 --> 00:00:35.868
+By default it starts in a workspace: a fresh, throwaway copy of your project, cloned just for that harness.
+
+00:00:35.868 --> 00:00:41.356
+The plus button opens a shell in that same copy, so the shell tab shares the harness's workspace.
+
+00:00:41.356 --> 00:00:44.580
+What the harness edits there is what the shell can serve.
+
+00:00:44.580 --> 00:00:49.842
+Uncommitted work in the copy is deleted with it, so commit it back to the project to keep it.
+
+00:01:10.718 --> 00:01:13.321
+You can open the page it serves right here.
+
+00:01:13.321 --> 00:01:17.438
+Type open and its address, and the site appears in a tab of its own.
+
+00:01:17.438 --> 00:01:21.010
+That is the menu as it stands, before Codex's update lands.
+
+00:01:28.117 --> 00:01:30.439
 A harness can run on another machine.
 
-00:01:13.730 --> 00:01:20.446
+00:01:30.439 --> 00:01:37.155
 Add on and a host name, and a new tab opens the SSH session right there — here, Claude Code on another Mac.
 
-00:01:24.906 --> 00:01:30.852
+00:01:38.077 --> 00:01:44.023
 Sign in by typing into that tab, and the harness runs in a workspace on that host, with your tokens forwarded to it.
 
-00:01:30.852 --> 00:01:33.108
+00:01:44.023 --> 00:01:46.279
 It carries on while you work somewhere else.
 
-00:01:33.108 --> 00:01:37.738
-And a tab here for Codex, with a third job: raise the cart's quantity limit.
+00:01:48.512 --> 00:01:53.343
+And a tab here for OpenCode, with a third job: raise the cart's quantity limit.
 
-00:01:37.738 --> 00:01:46.143
+00:01:53.343 --> 00:02:01.782
 You do not have to type the command out: type harness on its own, and a dialog lets you pick the harness, the model, and the effort level.
 
-00:01:46.144 --> 00:01:54.639
+00:02:01.782 --> 00:02:10.277
 Now three harnesses are improving the same site at once, two here and one on another machine, each in its own workspace clone, each in its own interface.
 
-00:01:54.639 --> 00:01:59.414
+00:02:10.277 --> 00:02:15.052
 They keep working while you move between them, and each tab is exactly as you left it.
 
-00:02:01.414 --> 00:02:08.101
+00:02:20.997 --> 00:02:27.684
 The same choices are command line flags too, such as --model and --effort, translated for whichever harness you picked.
 
-00:02:08.101 --> 00:02:13.138
+00:02:27.684 --> 00:02:32.721
 The copy is also sandboxed, which means the operating system fences the harness in.
 
-00:02:13.138 --> 00:02:16.597
+00:02:32.721 --> 00:02:36.180
 Inside the fence it can build, test, and commit as usual.
 
-00:02:16.597 --> 00:02:23.636
+00:02:36.180 --> 00:02:43.219
 Outside it, it cannot write to the rest of your home directory, read your SSH keys, or reach your cloud credentials.
 
-00:02:23.636 --> 00:02:27.641
+00:02:43.219 --> 00:02:47.224
 Add --no-workspace when you want it in your real checkout instead.
 
-00:02:27.641 --> 00:02:33.900
-When OpenCode finishes, switch back to the web tab: the menu now includes a barbacoa taco, at five twenty-five.
+00:02:47.224 --> 00:02:53.486
+When Codex finishes, switch back to the web tab: the menu now includes a barbacoa taco, at five twenty-five.
 
-00:02:33.900 --> 00:02:39.370
+00:02:53.486 --> 00:02:59.110
 The shell tab kept serving the same workspace the harness edited, so the page updates right here.
 
-00:02:42.383 --> 00:02:44.748
+00:03:02.270 --> 00:03:04.635
 You do not need to watch the harnesses work.
 
-00:02:44.748 --> 00:02:50.821
+00:03:04.635 --> 00:03:10.708
 Their dots blink in the tab strip while they run, and a flag appears when one finishes and has something for you.
 
-00:02:54.258 --> 00:03:05.360
-Come back to each tab in turn: OpenCode's new taco, Claude's review on the other machine, Codex's raised cart limit — each finished in its own workspace, and none of your checkout touched.
+00:03:14.149 --> 00:03:26.714
+Come back to each tab in turn: Codex's new taco, Claude's review on the other machine, OpenCode's raised cart limit — each finished in its own workspace, and none of your checkout touched.
 
-00:03:09.991 --> 00:03:16.889
+00:03:32.284 --> 00:03:39.182
 Permission prompts are approved automatically, one at a time, and each approval is recorded in your notifications.
 
-00:03:16.889 --> 00:03:20.701
+00:03:39.182 --> 00:03:42.994
 Add --no-auto-approve if you would rather answer them yourself.
 
-00:03:23.598 --> 00:03:25.430
+00:03:46.226 --> 00:03:48.058
 When you are done, close the tabs.
 
-00:03:25.430 --> 00:03:27.908
+00:03:48.058 --> 00:03:50.536
 Everything each harness started stops with it.
 
-00:03:36.859 --> 00:03:39.280
+00:03:59.605 --> 00:04:02.026
 The tabs are gone, but the sessions were recorded.
 
-00:03:39.280 --> 00:03:42.475
+00:04:02.026 --> 00:04:05.221
 You can play one back whenever you want to see what a harness did.
