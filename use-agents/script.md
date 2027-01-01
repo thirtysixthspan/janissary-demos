@@ -10,13 +10,13 @@ For the remote scene, `thecandykingdom` must be a reachable SSH host that accept
 
 ## Demo
 
-Start on the `janus` shell tab. Type `harness opencode` into the command bar during the line before, and press Enter as this line starts.
+Start on the `janus` shell tab. Type `harness opencode --model opencode-go/deepseek-v4.1-flash` into the command bar during the line before, and press Enter as this line starts.
 
 > This is Janissary. Type `harness` and the name of a tool, and a coding agent opens in a tab of its own. Give OpenCode a job on the taco site: add a cochinita pibil taco to the menu.
 
 [hold 2s]
 
-Wait for the agent to finish starting, then type this task into the agent's tab during the hold, and press Enter as the next line starts: `Add a Cochinita Pibil taco to src/tacos.ts: $4.50, id cochinita-pibil, image /tacos/cochinita-pibil.webp, alt text describing achiote pork with pickled onion and cilantro. Copy an existing taco photo to that path as a placeholder, update src/tacos.test.ts, and run its tests.`
+Wait for the agent to finish starting, then type this task into the agent's tab during the hold, and press Enter as the next line starts: `Add a Cochinita Pibil taco to src/tacos.ts: $4.50, id cochinita-pibil, image /tacos/cochinita-pibil.webp, alt text describing achiote pork with pickled onion and cilantro. Copy an existing taco photo to that path as a placeholder, and update src/tacos.test.ts to match.`
 
 > The agent takes over the whole tab, with no command bar of its own. Everything you type goes to it, just as it would in a terminal. Name a tab with `as`, or hand an agent its first task with `with`.
 
@@ -28,7 +28,7 @@ Leave the first agent working. Switch back to the `janus` tab. During this line,
 
 [hold 2s]
 
-Wait for Claude Code to finish starting, then type this task into its tab during the hold, and press Enter as the next line starts: `Add a five-star review from Priya to src/reviews.ts: "Booked a flight back to Austin for the el suplex alone." Update any test that counts the sample reviews, and run it.`
+Wait for Claude Code to finish starting, pressing Enter through any first-run screens until its prompt is ready, then type this task into its tab during the hold, and press Enter as the next line starts: `Add a five-star review from Priya to src/reviews.ts: "Booked a flight back to Austin for the el suplex alone." Update any test that counts the sample reviews to match.`
 
 > Each agent works in its own tab, in its own interface, on its own copy of the project.
 
@@ -40,7 +40,7 @@ Leave the second agent working. Switch back to the `janus` tab. During this line
 
 [hold 2s]
 
-Wait for Codex to finish starting, then type this task into its tab during the hold, and press Enter as the next line starts: `Raise maxQuantity in src/cart.ts from 10 to 12. Update src/cart.test.ts where it assumes the old limit, and run the cart tests.`
+Wait for Codex to finish starting, then type this task into its tab during the hold, and press Enter as the next line starts: `Raise maxQuantity in src/cart.ts from 10 to 12. Update src/cart.test.ts where it assumes the old limit.`
 
 > Now three agents are improving the same site at once, in three tabs, each in its own workspace clone. They keep working while you move between them, and each tab is exactly as you left it.
 
@@ -68,7 +68,7 @@ In the sibling shell tab, run `python3 -m http.server 4317` and leave the comman
 
 > The copy is also sandboxed, which means the operating system fences the agent in. Inside the fence it can build, test, and commit as usual. Outside it, it cannot write to the rest of your home directory, read your SSH keys, or reach your cloud credentials. The plus button on its tab opens a shell in the same clone. Add `--no-workspace` when you want it in your real checkout instead.
 
-Wait for OpenCode to report its menu task done. Back on the `opencode` tab, type this question during the line before, and press Enter as this line starts: `Open http://127.0.0.1:4317/hello.html in your browser and tell me the heading, and nothing else.`
+Time-lapse the wait while OpenCode finishes its menu task, about 20 seconds of video. Back on the `opencode` tab, type this question during the line before, and press Enter as this line starts: `Open http://127.0.0.1:4317/hello.html in your browser and tell me the heading, and nothing else.`
 
 > An agent in a workspace cannot start a browser itself, so Janissary gives it one. Watch the globe flag in the tab as the agent connects to it.
 
