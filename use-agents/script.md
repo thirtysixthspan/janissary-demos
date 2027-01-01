@@ -22,7 +22,7 @@ Start on the `janus` shell tab with the file navigator docked in the left sideba
 
 [hold 2s]
 
-Wait for Codex to finish starting. As the next line speaks of typing into the harness tab, type this task into its tab, and press Enter near the line's end: `Add a Barbacoa taco to src/tacos.ts: $5.25, id barbacoa, image /tacos/barbacoa.jpg, alt text describing slow-braised beef with onion, cilantro and salsa verde. Generate a photo of a barbacoa taco and save it at that image path — do not copy an existing photo — and update src/tacos.test.ts to match.` Leave it working there.
+Wait for Codex to finish starting. As the next line speaks of typing into the harness tab, type this task into its tab, and press Enter near the line's end: `Generate a photo of a barbacoa taco and save it at /tacos/barbacoa.jpg first — do not copy an existing photo. Then add a Barbacoa taco to src/tacos.ts: $5.25, id barbacoa, image /tacos/barbacoa.jpg, alt text describing slow-braised beef with onion, cilantro and salsa verde, and update src/tacos.test.ts to match.` Leave it working there.
 
 > The harness takes over the whole tab, with no command bar of its own. Everything you type goes to it, just as it would in a terminal.
 
