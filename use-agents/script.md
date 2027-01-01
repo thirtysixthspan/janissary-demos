@@ -1,6 +1,6 @@
 ## Setup
 
-Seed the scratch project at `./temp/demo-app/` by cloning `https://github.com/thirtysixthspan/janissary-tacos.git` there. Copy the seed file `data/hello.html` into the clone's root and commit it, so the page the agent opens in its browser is part of every workspace clone.
+Seed the scratch project at `./temp/demo-app/` by cloning `https://github.com/thirtysixthspan/janissary-tacos.git` there. Copy the seed file `data/hello.html` into the clone's root and commit it there. Leave the clone's `origin` pointing at that GitHub URL: workspace clones and the remote host's project root both settle from `origin`, and the remote host can clone that URL. The driver copies `hello.html` from the scratch root into OpenCode's workspace clone before the browser scene, so the page the agent opens is in the clone it serves.
 
 OpenCode, Claude Code, and Codex must all be signed in and have usage left. Port `4317` must be free for the browser scene. No browser port in the range `32512` to `32767` may already be in use.
 
@@ -8,7 +8,7 @@ The recording already runs inside a sandbox, and a nested sandbox profile cannot
 
 Write `.janissary/known-models.json` in the scratch project: copy the app's own `known-models.json` at the project root, add `{ "id": "opencode-go/muse-ember-1.1" }` to its `opencode` list and `{ "id": "claude-sonnet-5-6" }` to its `claude` list, keeping everything else as copied. A project catalog replaces the bundled one, so it must carry the whole list plus these models, or the harness commands in the Demo are refused as unknown models.
 
-For the remote scene, `thecandykingdom` must be a reachable SSH host that accepts key sign-in with no password or passphrase prompt, has `janus` on its `PATH`, and holds a clone of `https://github.com/thirtysixthspan/janissary-tacos.git` with its `origin` remote.
+For the remote scene, `thecandykingdom` must be a reachable SSH host that accepts key sign-in with no password or passphrase prompt, has `janus` on its `PATH`, and holds a clone of `https://github.com/thirtysixthspan/janissary-tacos.git` with its `origin` remote. No clone at the host's home root is needed first: the launch offers to clone the GitHub URL into `~/janissary-tacos` there, and the driver answers `y`.
 
 ## Demo
 
@@ -66,7 +66,7 @@ Switch to the `opencode` tab. Hover the workspace flag in its metadata row so it
 
 [hold 2s]
 
-In the sibling shell tab, run `python3 -m http.server 4317` and leave the command running. Switch to the `opencode` tab during this line.
+Before serving, copy `hello.html` from the scratch project root into this workspace clone's root. In the sibling shell tab, run `python3 -m http.server 4317` and leave the command running. Switch to the `opencode` tab during this line.
 
 > The copy is also sandboxed, which means the operating system fences the agent in. Inside the fence it can build, test, and commit as usual. Outside it, it cannot write to the rest of your home directory, read your SSH keys, or reach your cloud credentials. The plus button on its tab opens a shell in the same clone. Add `--no-workspace` when you want it in your real checkout instead.
 
