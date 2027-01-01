@@ -1,13 +1,16 @@
-import { copyFileSync, existsSync, readdirSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 
-const TASK_OPENCODE = 'Add a Barbacoa taco to src/tacos.ts: $5.25, id barbacoa, image /tacos/barbacoa.webp, alt text describing slow-braised beef with onion, cilantro and salsa verde. Copy an existing taco photo to that path as a placeholder, and update src/tacos.test.ts to match.';
+const TASK_CODEX_BARBACOA = 'Add a Barbacoa taco to src/tacos.ts: $5.25, id barbacoa, image /tacos/barbacoa.jpg, alt text describing slow-braised beef with onion, cilantro and salsa verde. Generate a photo of a barbacoa taco and save it at that image path — do not copy an existing photo — and update src/tacos.test.ts to match.';
 const TASK_CLAUDE = 'Add a five-star review from Priya to src/reviews.ts: "Booked a flight back to Austin for the el suplex alone." Update any test that counts the sample reviews to match.';
-const TASK_CODEX = 'Raise maxQuantity in src/cart.ts from 10 to 12. Update src/cart.test.ts where it assumes the old limit.';
+const TASK_OPENCODE_CART = 'Raise maxQuantity in src/cart.ts from 10 to 12. Update src/cart.test.ts where it assumes the old limit.';
 const log = (...parts) => console.error(new Date().toTimeString().slice(0, 8), ...parts);
 
-export default async ({ page, say, hold, timelapse }) => {
+export default async ({ page, say: speak, hold, timelapse }) => {
   page.setDefaultTimeout(8000);
   const wait = (ms) => page.waitForTimeout(ms);
+  let began = 0;
+  const say = async (passage) => { await speak(passage); began = Date.now(); };
+  const at = async (second) => { const left = began + second * 1000 - Date.now(); if (left > 0) await wait(left); };
   const visible = (selector) => page.locator(selector).locator('visible=true').first();
   const label = (name) => page.locator('.tab', { hasText: name }).first();
   const tab = async (name) => { await label(name).click({ position: { x: 24, y: 12 } }); await wait(400); };
@@ -31,8 +34,9 @@ export default async ({ page, say, hold, timelapse }) => {
   const harnessText = () => page.locator('.tab-body:visible .harness-body .xterm-rows').first()
     .innerText().catch(() => '');
   const limitHit = (text) => /usage limit|limit reached|hit your limit|quota.*exceeded/i.test(text);
-  // Wait for a harness prompt: press Enter through any first-run or trust screen, and call it
-  // ready once a prompt marker shows and the screen stops changing.
+  // Wait for a harness prompt: answer a remote clone offer with y, press Enter through any
+  // first-run, trust, or external-imports screen, fail loudly on a login screen, and call it
+  // ready only once a prompt marker shows and the screen stops changing.
   const waitReady = async (name, markers, timeoutMs = 150_000) => {
     const start = Date.now();
     let last = '';
@@ -84,6 +88,18 @@ export default async ({ page, say, hold, timelapse }) => {
       log('task not visible after typing, retrying', attempt);
     }
   };
+  const frameText = async (match) => {
+    const frame = page.frames().find((one) => match.test(one.url()));
+    return frame ? await frame.evaluate(() => document.body?.innerText ?? '').catch(() => '') : '';
+  };
+  const waitFrameText = async (match, pattern, what, timeoutMs = 60_000) => {
+    const start = Date.now();
+    for (;;) {
+      if (pattern.test(await frameText(match))) return;
+      if (Date.now() - start > timeoutMs) throw new Error(`never showed ${what}`);
+      await wait(600);
+    }
+  };
   // The notifications tab isn't part of the demo until its scene, and a burst of notifications
   // docks it, so close it on sight while `watching`; pause it for the notifications scene.
   let watching = true;
@@ -103,161 +119,179 @@ export default async ({ page, say, hold, timelapse }) => {
     await page.getByText('Loading shell').waitFor({ state: 'hidden' }).catch(() => {});
     await wait(1200);
 
-    // 1: open OpenCode, type its task during the hold, Enter as line 2 starts.
-    await ready('harness opencode --model opencode-go/muse-ember-1.1');
+    // 1: file navigator docked left; no action until line 1's first sentence has been spoken,
+    // then Codex's launch is typed and entered.
+    await ready('files left');
+    await key('Enter');
+    await page.locator('.files-row:visible').filter({ hasText: 'src' }).first().waitFor({ timeout: 20_000 });
+    await wait(1200);
     await say(1);
-    await key('Enter');
-    await active('opencode');
-    await waitReady('opencode', [/Ask anything/]);
-    await typeHarness(TASK_OPENCODE);
-    await say(2);
-    await key('Enter');
-    await hold(2);
-
-    // 2: Claude Code in a second tab, its task as line 4 starts.
-    await tab('janus');
-    await ready('harness claude --model claude-sonnet-5-6');
-    await say(3);
-    await say(4);
-    await key('Enter');
-    await active('claude');
-    await waitReady('claude', [/❯\s*Try/, /fix lint errors/]);
-    await typeHarness(TASK_CLAUDE);
-    await key('Enter');
-    await hold(2);
-
-    // 3: Codex in a third tab, its task as line 6 starts.
-    await tab('janus');
+    await at(4.7);
     await ready('harness codex');
-    await say(5);
-    await say(6);
     await key('Enter');
     await active('codex');
     await waitReady('codex', [/Codex/, /›/]);
-    await typeHarness(TASK_CODEX);
+
+    // 2: Codex's barbacoa task (with a generated photo) is typed as line 2 speaks of typing
+    // into the harness tab, submitted near its end — before the sibling shell exists.
+    await say(2);
+    await typeHarness(TASK_CODEX_BARBACOA);
+    await at(6.5);
     await key('Enter');
+    await hold(2);
+
+    // 3: workspace flag hover at line 3's start; the plus button is clicked as the line
+    // reaches the sentence that names it.
+    await say(3);
+    const workspaceFlag = page.locator('.tab-body:visible .tab-flag[aria-label*="orkspace"]').first();
+    if (await workspaceFlag.count()) { await glide(workspaceFlag); }
+    await at(6);
+    if (await workspaceFlag.count()) await workspaceFlag.hover().catch(() => {});
+    const tabsBeforeSibling = await page.locator('.tab').allTextContents();
+    await page.locator('.tab-body:visible .tab-launch-shell').first().click();
+    await wait(1500);
+    const tabsAfterSibling = await page.locator('.tab').allTextContents();
+    const siblingTab = tabsAfterSibling.find((name) => !tabsBeforeSibling.includes(name))?.trim();
+    if (!siblingTab) throw new Error('sibling shell tab never appeared');
+    log('sibling shell tab', siblingTab);
+    await hold(2);
+
+    // 4: while Codex works, the sibling shell installs and serves the site; open it in a web
+    // tab, scrolled to the tacos list, where barbacoa is not yet present.
+    await tab(siblingTab);
+    await page.locator('.tab-body:visible .harness-body .xterm-screen').first().click().catch(() => {});
+    await page.keyboard.type('npm install && npm run dev', { delay: 10 });
+    await key('Enter');
+    {
+      const start = Date.now();
+      for (;;) {
+        const text = await harnessText();
+        if (/localhost:5173|Local:\s+http:\/\/localhost:5173/.test(text)) break;
+        if (Date.now() - start > 240_000) throw new Error('dev server never showed localhost:5173 in the sibling shell');
+        await wait(1000);
+      }
+    }
+    await tab('janus');
+    await say(4);
+    await ready('open http://localhost:5173');
+    await at(3);
+    await key('Enter');
+    await waitFrameText(/:5173/, /taco/i, 'the site menu in the web tab');
+    await page.frames().find((one) => /:5173/.test(one.url()))
+      ?.evaluate(() => document.querySelector('section[aria-label="Tacos"]')?.scrollIntoView()).catch(() => {});
+    await wait(900);
+    if (/barbacoa/i.test(await frameText(/:5173/))) {
+      throw new Error('barbacoa is already in the web tab list before Codex finished');
+    }
     await hold(3);
 
-    // 4: bare `harness` opens the dialog as line 8 starts; point at each toggle.
+    // 5: the one Claude launch, on the remote host, with the review task.
+    await tab('janus');
+    await ready('harness claude on thecandykingdom');
+    await say(5);
+    await key('Enter');
+    await active('claude');
+    await waitReady('remote claude', [/❯\s*Try/, /fix lint errors/], 300_000);
+    await say(6);
+    await typeHarness(TASK_CLAUDE);
+    await at(5);
+    await key('Enter');
+
+    // 6: OpenCode launched through the New harness dialog, model typed in.
     await tab('janus');
     await ready('harness');
     await say(7);
-    await say(8);
     await key('Enter');
     const dialog = page.locator('.modal.harness-launch');
     await dialog.waitFor({ timeout: 15_000 });
     await wait(700);
-    for (const toggle of ['Workspace', 'Auto-approve', 'E2E browser', 'MCP server', 'Memory', 'Auto-resume']) {
-      const box = dialog.locator('label.harness-launch-check', { hasText: toggle }).first();
-      if (await box.count()) { await glide(box); await wait(900); }
-    }
-    await glide(dialog.locator('button', { hasText: 'Cancel' }).first());
-    await say(9);
-    await dialog.locator('button', { hasText: 'Cancel' }).first().click();
+    await dialog.locator('label', { hasText: 'Harness' }).locator('select').selectOption('opencode');
     await wait(500);
-
-    // 5: hover OpenCode's workspace flag, open a sibling shell with the plus button.
-    await tab('opencode');
-    const workspaceFlag = page.locator('.tab-body:visible .tab-flag[aria-label*="orkspace"]').first();
-    if (await workspaceFlag.count()) { await glide(workspaceFlag); await wait(1200); }
-    await page.locator('.tab-body:visible .tab-launch-shell').first().click();
-    await wait(1500);
-
-    // 6: serve the clone, then back to OpenCode for the time-lapse.
-    {
-      const workspaceBase = 'temp/demo-app/work/.janissary/workspace';
-      const cloneName = readdirSync(workspaceBase).find((entry) => entry.startsWith('opencode'));
-      if (!cloneName) throw new Error(`no opencode workspace clone under ${workspaceBase}`);
-      copyFileSync('demos/use-agents/data/hello.html', `${workspaceBase}/${cloneName}/hello.html`);
-      log('copied hello.html into', cloneName, existsSync(`${workspaceBase}/${cloneName}/hello.html`));
-    }
-    await page.locator('.tab-body:visible .harness-body .xterm-screen').first().click().catch(() => {});
-    await page.keyboard.type('python3 -m http.server 4317', { delay: 10 });
+    const modelInput = dialog.locator('input[aria-label="Model"]').first();
+    await modelInput.click();
+    await modelInput.pressSequentially('opencode-go/muse-ember-1.1', { delay: 30 });
+    await wait(700);
+    await key('Tab');
+    await wait(400);
+    await glide(dialog.locator('button', { hasText: 'Create' }).first());
+    await say(8);
+    await dialog.locator('button', { hasText: 'Create' }).first().click();
+    await active('opencode');
+    await waitReady('opencode', [/Ask anything/]);
+    await typeHarness(TASK_OPENCODE_CART);
+    await at(12);
     await key('Enter');
-    await wait(1200);
-    await tab('opencode');
-    await say(10);
     await hold(2);
+    await say(9);
+
+    // 7: sandbox passage on the Codex tab, then the time-lapse to its finish.
+    await tab('codex');
+    await say(10);
     await say(11);
-    log('timelapse: waiting for opencode menu task');
+    await at(1.5);
+    await tab('localhost');
+    log('timelapse: waiting for barbacoa in the web tab');
     await timelapse(20, async () => {
       const start = Date.now();
-      let busySeen = false;
-      let lastText = '';
-      let stablePolls = 0;
-      let idlePolls = 0;
       for (;;) {
-        const text = await page.locator('.tab-body:visible .harness-body .xterm-rows').first().textContent().catch(() => '');
-        if (limitHit(text ?? '')) throw new Error('opencode hit its usage limit during the menu task');
-        // The task may already have finished before this wait begins (it is short), so the
-        // completion summary or a stable idle prompt ends the wait as well as busy-to-idle.
-        if (/Added Barbacoa|Verified:/.test(text ?? '')) break;
-        const busy = await label('opencode').locator('.dot.busy').count().catch(() => 0);
-        if (busy) { busySeen = true; idlePolls = 0; }
-        else if (busySeen) { idlePolls += 1; if (idlePolls >= 3) break; }
-        if (text && text === lastText && /ctrl\+p commands/.test(text)) {
-          stablePolls += 1;
-          if (stablePolls >= 6) break;
-        } else stablePolls = 0;
-        lastText = text ?? '';
-        if (Date.now() - start > 300_000) throw new Error('opencode menu task did not finish within five minutes');
-        await wait(600);
+        if (/barbacoa/i.test(await frameText(/:5173/))) break;
+        if (Date.now() - start > 300_000) throw new Error('barbacoa never appeared in the web tab within five minutes');
+        await wait(700);
       }
       await wait(1000);
     });
     log('timelapse done');
+    await page.frames().find((one) => /:5173/.test(one.url()))
+      ?.evaluate(() => document.querySelector('section[aria-label="Tacos"]')?.scrollIntoView()).catch(() => {});
+    await wait(900);
+    await hold(2);
+
+    // 8: dots and flags, then a visit to each finished tab in turn.
     await tab('janus');
-    await ready('open http://127.0.0.1:4317/hello.html');
     await say(12);
-    await key('Enter');
+    await hold(2);
     {
       const start = Date.now();
+      const names = ['opencode', 'claude', 'codex'];
+      const seenBusy = new Set();
+      let idlePolls = 0;
       for (;;) {
-        const frame = page.frames().find((one) => one.url().includes(':4317/hello'));
-        const text = frame ? await frame.evaluate(() => document.body?.innerText ?? '').catch(() => '') : '';
-        if (/Workspace page/.test(text)) break;
-        if (Date.now() - start > 30_000) throw new Error('the web tab never showed the Workspace page heading');
-        await wait(500);
+        let anyBusy = false;
+        for (const name of names) {
+          if (await label(name).locator('.dot.busy').count().catch(() => 0)) { seenBusy.add(name); anyBusy = true; }
+        }
+        idlePolls = anyBusy ? 0 : idlePolls + 1;
+        if (idlePolls >= 3) break;
+        if (Date.now() - start > 300_000) throw new Error(`not all harnesses finished; busy seen: ${[...seenBusy].join(', ')}`);
+        await wait(700);
       }
     }
-    await hold(3);
-
-    // 7: the strip shows all three agents; then the notifications scene.
-    await tab('janus');
     await say(13);
+    await tab('codex');
+    await wait(2500);
+    await tab('claude');
+    await wait(2500);
+    await tab('opencode');
+    await wait(2500);
+    await tab('janus');
     await hold(2);
+
+    // 9: notifications docked right, shown, then closed by name.
     watching = false;
     await ready('notifications right');
     await say(14);
     await key('Enter');
-    await active('notifications').catch(() => {});
     await wait(1600);
-    const feed = page.locator('.tab-body:visible').first();
-    await glide(feed.locator('*', { hasText: /Auto-approved/ }).first()).catch(() => {});
-    await wait(6000);
+    await wait(5000);
     await tab('janus');
     await ready('close notifications');
     await key('Enter');
     watching = true;
     await wait(600);
 
-    // 8: a remote OpenCode tab on thecandykingdom.
-    await tab('janus');
-    await ready('harness opencode as build on thecandykingdom');
-    await say(15);
-    await say(16);
-    await key('Enter');
-    await active('build');
-    await waitReady('remote opencode', [/Ask anything/], 300_000);
-    await hold(2);
-
-    // 9: close the four agent tabs, then play OpenCode's recording back.
-    await tab('janus');
-    await ready('close build');
-    await say(17);
-    await key('Enter');
-    await wait(1200);
+    // 10: close the three harness tabs, then play Codex back for at least ten seconds.
     await ready('close claude');
+    await say(15);
     await key('Enter');
     await wait(1200);
     await ready('close codex');
@@ -267,14 +301,14 @@ export default async ({ page, say, hold, timelapse }) => {
     await key('Enter');
     await wait(1200);
     await hold(2);
-    await ready('play opencode');
-    await say(18);
+    await ready('play codex');
+    await say(16);
     await key('Enter');
-    await wait(2500);
+    await wait(11_000);
     await hold(3);
   } finally {
     stopped = true;
     await closer;
   }
 };
-// Recorded from script.md sha256:6e84a08f2722b15ae347447c142e2395cbd800e38c24ccc2ed7eaae1bf12d9a3
+// Recorded from script.md sha256:b0193cdce16596a4a57814dd876c11c303dcde9be1745c8b86ca8f98c958193d
