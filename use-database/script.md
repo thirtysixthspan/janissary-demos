@@ -26,7 +26,7 @@ What every take must still have, whatever names and amounts the agent invents: a
 
 Show the janus tab. While this passage is spoken, type `db sqlite create shop` in its command bar and don't press Enter.
 
-> Janissary can store structured data in a SQLite database that stays in your project.
+> Janissary can store structured data in a Sequel-lite database that stays in your project.
 
 > It's still there next session, until you delete it.
 
@@ -68,7 +68,7 @@ Click **Open file navigator here** in the janus tab's header as this passage is 
 
 Close the file navigator with its ×, and be on the janus tab. While this passage is spoken, type `sql database shop` in its command bar and don't press Enter. Press Enter as this passage starts. The shop tab opens on one of its tables.
 
-> To look through it yourself, open it in the SQL browser.
+> To look through it yourself, open it in the Sequel browser.
 
 > It works on the same shop database, now shown as a grid.
 
@@ -140,7 +140,7 @@ Click the **Delete row** button in the first column of the same new row, while t
 
 Click in the console at the bottom of the shop tab, the line with the `SQL >` prompt. Type `SELECT t.name, GROUP_CONCAT(i.name) AS ingredients, SUM(i.cost) AS cost, t.price FROM tacos t JOIN taco_ingredients r ON r.taco_id = t.id JOIN ingredients i ON i.id = r.ingredient_id GROUP BY t.id ORDER BY t.price DESC` while this passage is spoken. Press Return as this passage starts. The grid fills with one row per taco, its ingredients, their summed cost, and its price, and its header reads `Read-only: this is a statement's result, not a table.`
 
-> Run your own SQL in the console at the bottom. Join each taco to its ingredients.
+> Run your own Sequel in the console at the bottom. Join each taco to its ingredients.
 
 [hold 1s]
 
