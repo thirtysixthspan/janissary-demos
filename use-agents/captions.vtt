@@ -9,107 +9,107 @@ Type harness and the name of a tool, and a coding agent opens in a tab of its ow
 00:00:06.553 --> 00:00:11.598
 Give OpenCode a job on the taco site: add a cochinita pibil taco to the menu.
 
-00:00:13.171 --> 00:00:16.963
+00:00:13.954 --> 00:00:17.746
 The agent takes over the whole tab, with no command bar of its own.
 
-00:00:16.963 --> 00:00:20.529
+00:00:17.746 --> 00:00:21.312
 Everything you type goes to it, just as it would in a terminal.
 
-00:00:20.529 --> 00:00:24.038
+00:00:21.312 --> 00:00:24.821
 Name a tab with as, or hand an agent its first task with with.
 
-00:00:30.218 --> 00:00:36.722
+00:00:31.093 --> 00:00:37.597
 While it works, open Claude Code in a second tab, and give it a different job: add a customer review to the site.
 
-00:00:36.722 --> 00:00:41.084
+00:00:37.597 --> 00:00:41.959
 Each agent works in its own tab, in its own interface, on its own copy of the project.
 
-00:00:55.217 --> 00:00:59.475
+00:01:01.376 --> 00:01:05.634
 And a third tab for Codex, with a third job: raise the cart's quantity limit.
 
-00:00:59.475 --> 00:01:04.992
+00:01:05.634 --> 00:01:11.151
 Now three agents are improving the same site at once, in three tabs, each in its own workspace clone.
 
-00:01:04.992 --> 00:01:09.689
+00:01:11.151 --> 00:01:15.848
 They keep working while you move between them, and each tab is exactly as you left it.
 
-00:01:17.427 --> 00:01:19.509
+00:01:24.018 --> 00:01:26.100
 You do not have to type the command out.
 
-00:01:19.509 --> 00:01:24.558
+00:01:26.100 --> 00:01:31.149
 Type harness on its own, and a dialog lets you pick the harness, the model, and the effort level.
 
-00:01:24.558 --> 00:01:31.050
+00:01:31.149 --> 00:01:37.641
 The toggles cover the workspace, auto-approving permission prompts, the browser, and resuming after a usage limit.
 
-00:01:31.050 --> 00:01:34.067
+00:01:37.641 --> 00:01:40.658
 Leave the model blank to use the agent's own default.
 
-00:01:38.912 --> 00:01:44.842
+00:01:50.815 --> 00:01:56.745
 The same choices are command line flags too, such as --model and --effort, translated for whichever harness you picked.
 
-00:01:49.566 --> 00:01:52.093
+00:02:05.361 --> 00:02:07.888
 OpenCode is not working in your checkout.
 
-00:01:52.093 --> 00:01:58.565
+00:02:07.888 --> 00:02:14.360
 By default it starts in a workspace: a fresh, throwaway copy of your project, cloned just for that agent.
 
-00:01:58.565 --> 00:02:03.620
+00:02:14.360 --> 00:02:19.415
 What it tries stays in the copy, and the copy is deleted when its last tab closes.
 
-00:02:05.620 --> 00:02:10.215
+00:02:21.415 --> 00:02:26.010
 The copy is also sandboxed, which means the operating system fences the agent in.
 
-00:02:10.215 --> 00:02:13.448
+00:02:26.010 --> 00:02:29.243
 Inside the fence it can build, test, and commit as usual.
 
-00:02:13.448 --> 00:02:20.028
+00:02:29.243 --> 00:02:35.823
 Outside it, it cannot write to the rest of your home directory, read your SSH keys, or reach your cloud credentials.
 
-00:02:20.028 --> 00:02:23.375
+00:02:35.823 --> 00:02:39.170
 The plus button on its tab opens a shell in the same clone.
 
-00:02:23.375 --> 00:02:27.119
+00:02:39.170 --> 00:02:42.914
 Add --no-workspace when you want it in your real checkout instead.
 
-00:02:27.119 --> 00:02:30.900
-An agent in a workspace cannot start a browser itself, so Janissary gives it one.
+00:02:42.914 --> 00:02:45.676
+You can open the page it serves right here.
 
-00:02:30.900 --> 00:02:33.702
-Watch the globe flag in the tab as the agent connects to it.
+00:02:45.676 --> 00:02:50.045
+Type open and its address, and the page appears in a tab of its own.
 
-00:02:39.031 --> 00:02:41.069
+00:02:54.030 --> 00:02:56.068
 You do not need to watch the agents work.
 
-00:02:41.069 --> 00:02:46.685
+00:02:56.068 --> 00:03:01.684
 Their dots blink in the tab strip while they run, and a flag appears when one finishes and has something for you.
 
-00:02:50.749 --> 00:02:56.688
+00:03:05.965 --> 00:03:11.904
 Permission prompts are approved automatically, one at a time, and each approval is recorded in your notifications.
 
-00:02:56.688 --> 00:02:59.970
+00:03:11.904 --> 00:03:15.186
 Add --no-auto-approve if you would rather answer them yourself.
 
-00:03:12.518 --> 00:03:15.011
+00:03:30.861 --> 00:03:33.354
 The same agent can run on another machine.
 
-00:03:15.011 --> 00:03:19.284
+00:03:33.354 --> 00:03:37.627
 Add on and a host name, and a new tab opens the SSH session right there.
 
-00:03:19.284 --> 00:03:25.372
+00:03:37.627 --> 00:03:43.715
 Sign in by typing into that tab, and the agent runs in a workspace on that host, with your tokens forwarded to it.
 
-00:03:25.372 --> 00:03:27.722
+00:03:43.715 --> 00:03:46.065
 It carries on while you work somewhere else.
 
-00:03:34.966 --> 00:03:36.765
+00:03:51.027 --> 00:03:52.826
 When you are done, close the tabs.
 
-00:03:36.765 --> 00:03:39.093
+00:03:52.826 --> 00:03:55.154
 Everything each agent started stops with it.
 
-00:03:51.716 --> 00:03:54.090
+00:04:08.917 --> 00:04:11.291
 The tabs are gone, but the sessions were recorded.
 
-00:03:54.090 --> 00:03:57.176
+00:04:11.291 --> 00:04:14.377
 You can play one back whenever you want to see what an agent did.

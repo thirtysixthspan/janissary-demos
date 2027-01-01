@@ -1,9 +1,8 @@
 import { copyFileSync, existsSync, readdirSync } from 'node:fs';
 
-const TASK_OPENCODE = 'Add a Cochinita Pibil taco to src/tacos.ts: $4.50, id cochinita-pibil, image /tacos/cochinita-pibil.webp, alt text describing achiote pork with pickled onion and cilantro. Copy an existing taco photo to that path as a placeholder, and update src/tacos.test.ts to match.';
+const TASK_OPENCODE = 'Add a Barbacoa taco to src/tacos.ts: $5.25, id barbacoa, image /tacos/barbacoa.webp, alt text describing slow-braised beef with onion, cilantro and salsa verde. Copy an existing taco photo to that path as a placeholder, and update src/tacos.test.ts to match.';
 const TASK_CLAUDE = 'Add a five-star review from Priya to src/reviews.ts: "Booked a flight back to Austin for the el suplex alone." Update any test that counts the sample reviews to match.';
 const TASK_CODEX = 'Raise maxQuantity in src/cart.ts from 10 to 12. Update src/cart.test.ts where it assumes the old limit.';
-const BROWSER_QUESTION = 'Open http://127.0.0.1:4317/hello.html in your browser and tell me the heading, and nothing else.';
 const log = (...parts) => console.error(new Date().toTimeString().slice(0, 8), ...parts);
 
 export default async ({ page, say, hold, timelapse }) => {
@@ -53,7 +52,7 @@ export default async ({ page, say, hold, timelapse }) => {
         stable = 0;
         continue;
       }
-      if (/enter to continue|choose the text style|let'?s get started|syntax highlighting|disable highlighting/i.test(flat)
+      if (/enter to continue|enter to confirm|external imports|choose the text style|let'?s get started|syntax highlighting|disable highlighting/i.test(flat)
         || /trust this folder|do you trust|trust the files|trusted source|1\.?\s*Yes,? (I trust|continue)/i.test(flat)) {
         log(name, 'first-run screen, pressing Enter');
         await key('Enter');
@@ -75,10 +74,15 @@ export default async ({ page, say, hold, timelapse }) => {
     }
   };
   const typeHarness = async (task) => {
-    await page.locator('.tab-body:visible .harness-body .xterm-screen').first().click();
-    await wait(300);
-    await page.keyboard.type(task, { delay: 8 });
-    await wait(400);
+    const head = task.split(/\s+/).slice(0, 4).join(' ');
+    for (let attempt = 0; attempt < 3; attempt++) {
+      await page.locator('.tab-body:visible .harness-body .xterm-screen').first().click();
+      await wait(300);
+      await page.keyboard.type(task, { delay: 8 });
+      await wait(600);
+      if ((await harnessText()).replaceAll(/\s+/g, ' ').includes(head)) return;
+      log('task not visible after typing, retrying', attempt);
+    }
   };
   // The notifications tab isn't part of the demo until its scene, and a burst of notifications
   // docks it, so close it on sight while `watching`; pause it for the notifications scene.
@@ -117,7 +121,7 @@ export default async ({ page, say, hold, timelapse }) => {
     await say(4);
     await key('Enter');
     await active('claude');
-    await waitReady('claude', [/Claude Code/]);
+    await waitReady('claude', [/❯\s*Try/, /fix lint errors/]);
     await typeHarness(TASK_CLAUDE);
     await key('Enter');
     await hold(2);
@@ -187,7 +191,7 @@ export default async ({ page, say, hold, timelapse }) => {
         if (limitHit(text ?? '')) throw new Error('opencode hit its usage limit during the menu task');
         // The task may already have finished before this wait begins (it is short), so the
         // completion summary or a stable idle prompt ends the wait as well as busy-to-idle.
-        if (/Added Cochinita Pibil|Verified:/.test(text ?? '')) break;
+        if (/Added Barbacoa|Verified:/.test(text ?? '')) break;
         const busy = await label('opencode').locator('.dot.busy').count().catch(() => 0);
         if (busy) { busySeen = true; idlePolls = 0; }
         else if (busySeen) { idlePolls += 1; if (idlePolls >= 3) break; }
@@ -202,19 +206,18 @@ export default async ({ page, say, hold, timelapse }) => {
       await wait(1000);
     });
     log('timelapse done');
-    await typeHarness(BROWSER_QUESTION);
+    await tab('janus');
+    await ready('open http://127.0.0.1:4317/hello.html');
     await say(12);
     await key('Enter');
     {
       const start = Date.now();
       for (;;) {
-        const text = await harnessText();
-        if (limitHit(text)) throw new Error('opencode hit its usage limit at the browser question');
+        const frame = page.frames().find((one) => one.url().includes(':4317/hello'));
+        const text = frame ? await frame.evaluate(() => document.body?.innerText ?? '').catch(() => '') : '';
         if (/Workspace page/.test(text)) break;
-        if (Date.now() - start > 300_000) {
-          throw new Error(`opencode never reported the heading. Screen tail: ${text.replaceAll(/\s+/g, ' ').slice(-400)}`);
-        }
-        await wait(700);
+        if (Date.now() - start > 30_000) throw new Error('the web tab never showed the Workspace page heading');
+        await wait(500);
       }
     }
     await hold(3);
@@ -224,7 +227,7 @@ export default async ({ page, say, hold, timelapse }) => {
     await say(13);
     await hold(2);
     watching = false;
-    await ready('notifications');
+    await ready('notifications right');
     await say(14);
     await key('Enter');
     await active('notifications').catch(() => {});
@@ -232,7 +235,9 @@ export default async ({ page, say, hold, timelapse }) => {
     const feed = page.locator('.tab-body:visible').first();
     await glide(feed.locator('*', { hasText: /Auto-approved/ }).first()).catch(() => {});
     await wait(6000);
-    await label('notifications').locator('.tab-close').click().catch(() => {});
+    await tab('janus');
+    await ready('close notifications');
+    await key('Enter');
     watching = true;
     await wait(600);
 
@@ -272,4 +277,4 @@ export default async ({ page, say, hold, timelapse }) => {
     await closer;
   }
 };
-// Recorded from script.md sha256:b99f683f5f85c9f0a47ad33c1147a7a6f7e41a41cf64abfc035d63f5efcdeb33
+// Recorded from script.md sha256:6e84a08f2722b15ae347447c142e2395cbd800e38c24ccc2ed7eaae1bf12d9a3
