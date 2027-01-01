@@ -4,7 +4,7 @@ Seed the scratch project at `./temp/demo-app/` by cloning `https://github.com/th
 
 OpenCode, Claude Code, and Codex must all be signed in and have usage left. Port `4317` must be free for the browser scene. No browser port in the range `32512` to `32767` may already be in use.
 
-For the remote scene, `devbox` must be a reachable SSH host that accepts key sign-in with no password or passphrase prompt, has `janus` on its `PATH`, and holds a clone of the scratch project with an `origin` remote. Substitute the real host name for `devbox` before recording.
+For the remote scene, `thecandykingdom` must be a reachable SSH host that accepts key sign-in with no password or passphrase prompt, has `janus` on its `PATH`, and holds a clone of `https://github.com/thirtysixthspan/janissary-tacos.git` with its `origin` remote.
 
 ## Demo
 
@@ -82,7 +82,7 @@ Open the notifications tab from the command bar, and show the auto-approve notif
 
 > Permission prompts are approved automatically, one at a time, and each approval is recorded in your notifications. Add `--no-auto-approve` if you would rather answer them yourself.
 
-Switch to the `janus` tab. During this line, type `harness opencode as build on devbox` into the command bar, and press Enter as the next line starts. The `as build` label avoids the local agent tabs' names.
+Switch to the `janus` tab. During this line, type `harness opencode as build on thecandykingdom` into the command bar, and press Enter as the next line starts. The `as build` label avoids the local agent tabs' names.
 
 > The same agent can run on another machine. Add `on` and a host name, and a new tab opens the SSH session right there.
 
@@ -106,4 +106,4 @@ Type `play opencode` in the command bar during the hold, and press Enter as the 
 
 ## Cleanup
 
-Terminate the remote session on `devbox` if a failed take left it parked, so its workspace is removed from that host. Everything else, including the web server and the workspace clones, lives only inside the scratch project.
+Terminate the remote session on `thecandykingdom` if a failed take left it parked, so its workspace is removed from that host. Everything else, including the web server and the workspace clones, lives only inside the scratch project.
